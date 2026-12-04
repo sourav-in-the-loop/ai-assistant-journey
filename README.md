@@ -22,6 +22,18 @@ The project started with a simple problem: customer-facing teams often need Prod
 
 The goal grew into an internal assistant that helps teams **find, compare, verify, and use product knowledge**—with evidence and human review where needed.
 
+## Suggested reading path
+
+For a focused portfolio review, follow this sequence:
+
+1. [Project overview](docs/overview.md) — the problem, users, and product direction.
+2. [Architecture](docs/architecture.md) and [RAG deep dive](docs/rag-deep-dive.md) — the system boundaries and retrieval design.
+3. [Workflow index](docs/workflows/README.md) — how ingestion, chat, RFP, and feedback were orchestrated.
+4. [End-to-end RAG trace](examples/rag-end-to-end-walkthrough.md) — a reproducible synthetic retrieval and evidence walkthrough.
+5. [RFP traceability report](examples/rfp-traceability-report.md) — requirement-level evidence, verdicts, and review actions.
+6. [Browser page-context walkthrough](examples/browser-page-context-battlecard-walkthrough.md) — the extension trust boundary and battlecard process.
+7. [Engineering challenges](docs/engineering-challenges-and-solutions.md) and [testing/security readiness](docs/testing-evaluation-and-security.md) — what was learned, validated, and left open.
+
 ## Product journey
 
 <p align="center">
@@ -175,8 +187,10 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - **Source-reviewed:** FastAPI backend, retrieval services, RFP parsing/analysis, and five n8n workflow exports were present in the reviewed project snapshot.
 - **Workflow-defined:** document ingestion, chat, feedback, documentation freshness, and weekly competitive digest paths are represented in n8n exports.
 - **Browser source present:** extension source folders were included in the reviewed archive; full battlecard behaviour still needs end-to-end validation.
-- **Locally tested:** one reviewed archive snapshot passed **16 tests**, with **4 warnings**. This is not deployment, security, load, or end-to-end integration certification.
-- **Still being documented:** platform screenshots, sanitized workflow visuals, reproducible demos, and feature-by-feature validation.
+- **Locally tested:** one reviewed backend archive snapshot passed **16 tests**, with **4 warnings**. This is separate from the portfolio fixture CI run.
+- **Portfolio fixture CI:** GitHub Actions passed **8 synthetic fixture-integrity tests** and executed the deterministic RAG trace successfully ([run details](https://github.com/GTASOUL/ai-assistant-journey/actions/runs/47347018296)). These checks do not call the live model, Pinecone, FastAPI, n8n, or browser extension.
+- **Demo evidence:** source-linked synthetic RAG, requirement-level RFP, and browser page-context walkthroughs are now indexed under [Synthetic Demo Lab](examples/README.md).
+- **Still requiring external validation:** live retrieval/model evaluation, real RFP extraction/report tests, browser end-to-end tests, and deployment/security testing.
 
 A diagram or prompt is not proof of a working feature. The documentation distinguishes implementation evidence from experiments, placeholders, and planned behaviour.
 
@@ -188,9 +202,10 @@ ai-assistant-journey/
 ├── docs/         # Product, architecture, RAG, RFP, backend and lessons
 └── examples/     # Fictional, reusable demo fixtures and walkthroughs
     ├── README.md
-    ├── synthetic-product-knowledge-base.md
-    ├── synthetic-rfp-and-analysis.md
-    └── competitor-battlecard-example.md
+    ├── rag-end-to-end-walkthrough.md
+    ├── rfp-traceability-report.md / .json
+    ├── browser-page-context-battlecard-walkthrough.md
+    └── evaluation/ # RAG trace fixtures and automated integrity tests
 ```
 
 The public repository currently emphasizes documented engineering decisions and safe, synthetic examples. Private implementation files are not implied to be present in this tree.
