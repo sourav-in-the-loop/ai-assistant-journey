@@ -19,6 +19,12 @@ The extension has two major use cases:
 1. **Contextual product assistant:** ask questions about the current webpage and relate it to approved product knowledge.
 2. **Competitive battlecard assistant:** when viewing a competitor product page, compare its claims with the organization's product information and produce an evidence-backed battlecard.
 
+## Captured browser UI
+
+![Floating browser assistant interface](../assets/screenshots/Screenshot%202026-07-10%20155615.png)
+
+This screenshot shows the floating assistant panel, welcome state, contextual page scan and suggested prompts. It is a point-in-time UI capture; it should not be read as proof that all page-context, competitor detection or battlecard paths have passed end-to-end testing.
+
 ## 2. Experience A — floating contextual assistant
 
 ### User flow
