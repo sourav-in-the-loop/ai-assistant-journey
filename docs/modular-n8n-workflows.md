@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../assets/modular-n8n-workflows.svg" alt="Four independent n8n workflows connected to FastAPI endpoints" width="100%"/>
+</p>
+
 # Modular n8n Workflows: Designing for Maintainability
 
 ## Why the automation was split into separate workflows
