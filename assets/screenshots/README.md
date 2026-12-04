@@ -1,18 +1,27 @@
 # Screenshots
 
-Place project screenshots in this folder.
+This folder contains original timestamped development captures and a small set of placeholder files.
 
-## Suggested files
+## Curated public gallery
 
-Use descriptive names so each screenshot can be mapped to the right section, for example:
+The selected, captioned screenshots are embedded in the [project screenshot gallery](../../docs/screenshot-gallery.md). That gallery explains what each image demonstrates and distinguishes editor configuration, UI captures and historical execution output.
 
-- `01-product-overview.png`
-- `02-n8n-ingestion-workflow.png`
-- `03-chat-and-retrieval.png`
-- `04-rfp-analysis.png`
-- `05-browser-extension.png`
-- `06-feedback-review-loop.png`
+## Important: numbered files are placeholders
 
-PNG, JPG, and WebP are all fine. Keep the original screenshots where possible; avoid adding screenshots that contain API keys, access tokens, webhook URLs, private customer information, personal data, or confidential internal documents. Redact sensitive details before uploading.
+The following files are placeholder graphics, not genuine product screenshots. Do not use them as evidence of implemented features:
 
-Once the screenshots are uploaded, they can be reviewed and selectively embedded in the README and relevant documentation pages.
+- `01-floating-assistant.png`
+- `02-product-qa-with-sources.png`
+- `03-rfp-batch-analysis.png`
+- `04-rfp-excel-output.png`
+- `05-competitor-battlecard.png`
+- `06-feedback-and-gaps.png`
+- `07-n8n-workflow-overview.png`
+- `08-n8n-chat-workflow.png`
+- `09-power-automate-prototype.png`
+
+## Upload and publication guidance
+
+PNG, JPG and WebP are supported. Keep original files where useful, but review every image before publishing. Redact API keys, access tokens, webhook URLs, private endpoints, customer names, internal documents, personal information and confidential product details. Expired credentials should still be masked in public examples to avoid confusion and accidental reuse.
+
+The repository intentionally keeps historical captures intact. The gallery is selective: not every screenshot is suitable for a public portfolio, and debugging screenshots should be used only when they support a clearly explained engineering lesson.
