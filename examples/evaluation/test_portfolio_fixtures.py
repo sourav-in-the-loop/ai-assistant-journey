@@ -66,6 +66,21 @@ class RepositoryPresentationTests(unittest.TestCase):
                     self.assertTrue(resolved.exists(), f"Missing local target: {target}")
 
 
+class RFPWorkbookValidationDesignTests(unittest.TestCase):
+    def test_workbook_checker_and_config_exist(self):
+        self.assertTrue((ROOT / "scripts" / "validate_rfp_workbook.py").is_file())
+        config = load_json(ROOT / "examples" / "rfp-validation" / "excel-check.config.json")
+        self.assertEqual(config["sheet_name"], "Requirements")
+        self.assertEqual(set(config["allowed_verdicts"]), {"Present", "Partial", "Absent", "Unclear"})
+        self.assertIn("requirement_id", config["columns"])
+        self.assertIn("reviewer_action", config["columns"])
+
+    def test_rfp_validation_matrix_covers_all_three_formats(self):
+        matrix = (ROOT / "examples" / "rfp-validation" / "validation-matrix.md").read_text(encoding="utf-8")
+        for case_id in ("PDF-01", "DOCX-01", "XLSX-01", "XING-03"):
+            self.assertIn(case_id, matrix)
+        self.assertIn("human review remains mandatory", matrix.lower())
+
 class RAGTraceFixtureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
