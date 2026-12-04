@@ -116,3 +116,11 @@ Measure extraction coverage separately from analysis quality. A correct model ca
 ## Security and publication boundary
 
 The original workflow included a Gemini API credential in request configuration. Never publish the key or a full request URL containing it. Use a secret manager or n8n credential store, rotate any exposed credential, restrict upload size and file types, and avoid logging customer RFP contents. Public examples should use fictional documents only.
+
+## Deterministic QA gate and reviewer approval
+
+A useful n8n pattern separates model generation from deterministic validation: the model produces a draft, a Code node checks required structure and evidence rules, and only passing output proceeds to human approval.
+
+Apply this to RFP analysis before presenting a result as sales/compliance-ready. Validate that every requirement has a stable ID, a supported status, a rationale, and evidence references that resolve to extracted RFP text or approved product-document chunks. Check required risk categories and JSON schema shape. Route failed checks to a correction/review branch rather than silently accepting the model response.
+
+A reviewer should approve high-impact interpretations. The workflow should label the result as an AI-assisted first pass until that review is complete. See [n8n template pattern research](../n8n-template-pattern-research.md#6-add-a-deterministic-qa-gate-and-human-approval).
