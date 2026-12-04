@@ -152,6 +152,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - [Engineering challenges & solutions](docs/engineering-challenges-and-solutions.md)
 - [Case study: embedding and vector-index compatibility](docs/engineering-case-study-embedding-compatibility.md)
 - [Results, impact & learnings](docs/results-impact-and-learnings.md)
+- [Product roadmap & engineering ideas](docs/roadmap-and-ideas.md)
 - [RAG engineering deep dive](docs/rag-deep-dive.md)
 - [Backend deep dive](docs/backend-deep-dive.md)
 - [PDF ingestion and background processing patterns](docs/pdf-ingestion-patterns.md)
