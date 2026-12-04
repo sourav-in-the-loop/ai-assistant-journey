@@ -7,6 +7,7 @@ on:
       - "docs/**"
       - "scripts/validate_mermaid.py"
       - "scripts/validate_rfp_workbook.py"
+      - "scripts/validate_markdown_links.py"
       - "tests/e2e/**"
       - "playwright.config.ts"
       - ".github/workflows/portfolio-fixtures.yml"
@@ -15,6 +16,7 @@ on:
       - "examples/**"
       - "docs/**"
       - "scripts/validate_mermaid.py"
+      - "scripts/validate_markdown_links.py"
       - ".github/workflows/portfolio-fixtures.yml"
   workflow_dispatch:
 
@@ -32,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Validate local Markdown links
+        run: python scripts/validate_markdown_links.py
       - name: Run synthetic fixture integrity tests
         run: python -m unittest discover -s examples/evaluation -p "test_*.py" -v
       - name: Run deterministic RAG trace
