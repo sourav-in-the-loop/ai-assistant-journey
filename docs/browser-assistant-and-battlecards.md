@@ -2,6 +2,10 @@
 
 > This chapter documents the browser-extension experience as a product concept and the implementation evidence available in the reviewed project snapshot. It distinguishes the floating assistant, webpage context, and battlecard workflow from features that still need end-to-end validation.
 
+<p align="center">
+  <img src="../assets/browser-battlecard-engine-flow.svg" alt="Browser battlecard engine flow: capture untrusted competitor page context, extract claims, retrieve product evidence with Pinecone and BM25 plus RRF, map sources, and send for human review" width="100%"/>
+</p>
+
 ## 1. Why bring the assistant into the browser?
 
 A standalone chatbot requires a user to copy context from the page they are researching and paste it into a separate interface. That adds friction and can remove useful context.
