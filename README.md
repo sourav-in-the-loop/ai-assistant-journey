@@ -69,6 +69,18 @@ Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the 
 
 The technical design breaks down OneDrive ingestion, Firecrawl website ingestion, chat Q&A, RFP extraction, and feedback capture—including model connections, vector-store behaviour, known security issues, and a remediation backlog.
 
+### Detailed n8n workflow walkthroughs
+
+The five logical sub-flows are now documented individually, with Mermaid diagrams, node responsibilities, data hand-offs, failure modes, validation plans, and security boundaries. Start with the [workflow index](docs/workflows/README.md):
+
+- [01 — OneDrive Markdown ingestion](docs/workflows/01-onedrive-markdown-ingestion.md)
+- [02 — Firecrawl website ingestion](docs/workflows/02-firecrawl-website-ingestion.md)
+- [03 — Chat, intent routing & RAG](docs/workflows/03-chat-rag-routing.md)
+- [04 — RFP document extraction](docs/workflows/04-rfp-document-analysis.md)
+- [05 — Feedback and review loop](docs/workflows/05-feedback-review-loop.md)
+
+These walkthroughs cover the nodes identified in the supplied TDD; they are not represented as an exhaustive 57-node inventory.
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
