@@ -123,7 +123,7 @@ From the repository root:
 python examples/evaluation/rag-trace-demo.py
 ```
 
-The script uses only the Python standard library. It loads the JSON fixture, calculates RRF for both questions, prints the selected source passage, and displays the fixed illustrative answer and guardrails.
+The script uses only the Python standard library. It loads the JSON fixture, calculates RRF for both questions, prints the top-three candidate passages and the expected supporting-source test labels, then displays the fixed illustrative answer and guardrails.
 
 Files:
 - `examples/evaluation/rag-trace-demo.json` — fictional corpus, query cases, and candidate rank fixtures.
