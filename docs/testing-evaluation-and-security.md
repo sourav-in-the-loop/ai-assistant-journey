@@ -107,7 +107,7 @@ No live endpoint has been called from this repository change, so no live retriev
 
 ## 6. Mermaid diagram syntax validation
 
-The repository contains **21 fenced Mermaid diagrams** across Markdown documentation and examples. `scripts/validate_mermaid.py` extracts each block and passes it to Mermaid CLI (`mmdc`) to parse and render to a temporary SVG. GitHub Actions installs the CLI and runs this validator alongside the synthetic fixture tests.
+The repository contains **22 fenced Mermaid diagrams** across Markdown documentation and examples. `scripts/validate_mermaid.py` extracts each block and passes it to Mermaid CLI (`mmdc`) to parse and render to a temporary SVG. GitHub Actions installs the CLI and runs this validator alongside the synthetic fixture tests.
 
 This validates Mermaid syntax/renderability for the checked-in source. It does not verify that every diagram is visually ideal in GitHub's Markdown renderer.
 
