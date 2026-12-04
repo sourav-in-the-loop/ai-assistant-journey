@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 EVAL = ROOT / "examples" / "evaluation"
@@ -19,6 +22,39 @@ def rrf(rankings: list[list[str]], k: int) -> list[tuple[str, float]]:
         for rank, source_id in enumerate(ranking, 1):
             scores[source_id] = scores.get(source_id, 0.0) + 1 / (k + rank)
     return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+class RepositoryPresentationTests(unittest.TestCase):
+    def test_all_svg_assets_are_well_formed_xml(self):
+        assets = ROOT / "assets"
+        svg_files = list(assets.rglob("*.svg"))
+        self.assertGreaterEqual(len(svg_files), 1)
+        for svg_path in svg_files:
+            with self.subTest(svg=str(svg_path.relative_to(ROOT))):
+                root = ET.parse(svg_path).getroot()
+                self.assertTrue(root.tag.endswith("svg"))
+
+    def test_key_portfolio_markdown_links_resolve(self):
+        markdown_files = [
+            ROOT / "README.md",
+            ROOT / "examples" / "README.md",
+            ROOT / "examples" / "rag-end-to-end-walkthrough.md",
+            ROOT / "examples" / "rfp-traceability-report.md",
+            ROOT / "examples" / "browser-page-context-battlecard-walkthrough.md",
+        ]
+        link_pattern = re.compile(r"!?\\[[^\\]]*\\]\\(([^)]+)\\)")
+        for markdown_path in markdown_files:
+            content = markdown_path.read_text(encoding="utf-8")
+            for raw_target in link_pattern.findall(content):
+                target = raw_target.strip().split()[0].strip("<>")
+                if target.startswith(("https://", "http://", "mailto:", "#")):
+                    continue
+                local_target = unquote(target.split("#", 1)[0])
+                if not local_target:
+                    continue
+                resolved = (markdown_path.parent / local_target).resolve()
+                with self.subTest(file=str(markdown_path.relative_to(ROOT)), target=target):
+                    self.assertTrue(resolved.exists(), f"Missing local target: {target}")
 
 
 class RAGTraceFixtureTests(unittest.TestCase):
