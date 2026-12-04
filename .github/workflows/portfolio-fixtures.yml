@@ -1,13 +1,17 @@
-name: Portfolio fixture validation
+name: Portfolio fixture and Mermaid validation
 
 on:
   push:
     paths:
       - "examples/**"
+      - "docs/**"
+      - "scripts/validate_mermaid.py"
       - ".github/workflows/portfolio-fixtures.yml"
   pull_request:
     paths:
       - "examples/**"
+      - "docs/**"
+      - "scripts/validate_mermaid.py"
       - ".github/workflows/portfolio-fixtures.yml"
   workflow_dispatch:
 
@@ -15,16 +19,21 @@ permissions:
   contents: read
 
 jobs:
-  validate-fixtures:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run fixture integrity tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run synthetic fixture integrity tests
         run: python -m unittest discover -s examples/evaluation -p "test_*.py" -v
       - name: Run deterministic RAG trace
         run: python examples/evaluation/rag-trace-demo.py
+      - name: Install Mermaid CLI
+        run: npm install --global @mermaid-js/mermaid-cli@11
+      - name: Validate Mermaid diagrams in Markdown
+        run: python scripts/validate_mermaid.py
