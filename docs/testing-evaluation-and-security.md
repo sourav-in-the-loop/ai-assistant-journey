@@ -70,13 +70,54 @@ The standard-library test suite checks:
 
 The workflow also executes `rag-trace-demo.py`. The first GitHub Actions run completed successfully on 2026-12-04: **10 fixture-integrity tests passed**, including XML parsing for all SVG assets and local-link checks for key portfolio pages, followed by a successful deterministic trace run ([latest workflow run](https://github.com/GTASOUL/ai-assistant-journey/actions/runs/47347417927)). This is a CI result for the synthetic portfolio fixtures only. These are **portfolio-fixture integrity tests**. They do not call Pinecone, embedding providers, the LLM, the live FastAPI service, n8n, or the browser extension. They must not be described as integration or model-quality tests.
 
-## 5. RFP evaluation plan
+## 5. Live RAG evaluation harness (ready for endpoint configuration)
+
+A configurable smoke-evaluation harness is available:
+
+- `examples/evaluation/live-rag-eval.py` — sends six smoke-test questions to the extension chat endpoint and writes a timestamped JSON report.
+- `examples/evaluation/live-rag-eval.config.json` — endpoint, authentication, request fields, response extraction paths, and top-k settings.
+- `examples/evaluation/live-rag-eval-cases.json` — expected source IDs and deterministic answer phrase checks.
+- `docs/live-rag-evaluation-report-template.md` — a report template with no fabricated scores.
+
+The harness defaults to the documented extension request field names `chatInput` and `sessionId`, and supports `X-API-Key`, Bearer token, or no-auth local testing. Set `RAG_EVAL_URL` and, when needed, `RAG_EVAL_API_KEY` as environment variables. Never commit a real key.
+
+Example (PowerShell):
+
+```powershell
+$env:RAG_EVAL_URL = "http://127.0.0.1:8000/api/v1/ext/chat"
+$env:RAG_EVAL_API_KEY = "your-local-test-key"
+python examples/evaluation/live-rag-eval.py
+```
+
+Example (bash):
+
+```bash
+export RAG_EVAL_URL="http://127.0.0.1:8000/api/v1/ext/chat"
+export RAG_EVAL_API_KEY="your-local-test-key"
+python examples/evaluation/live-rag-eval.py
+```
+
+**Metric boundaries:**
+- Recall@k and evidence precision@k are computed only when the API response exposes retrieved source IDs at the configured `retrieved_source_ids_path`. If the route returns only answer text, these values remain null.
+- The answer checker is an exact phrase / forbidden phrase proxy. It is not semantic faithfulness, entailment, or a validated LLM judge.
+- Expected IDs belong to the fictional Northstar sample corpus. The target test index must contain those IDs or the cases must be adapted to the sanitized corpus actually loaded.
+- Confirm the exact request and response schema for the deployed API version before running. Response extraction paths are configurable.
+
+No live endpoint has been called from this repository change, so no live retrieval or answer-quality scores are reported.
+
+## 6. Mermaid diagram syntax validation
+
+The repository contains **21 fenced Mermaid diagrams** across Markdown documentation and examples. `scripts/validate_mermaid.py` extracts each block and passes it to Mermaid CLI (`mmdc`) to parse and render to a temporary SVG. GitHub Actions installs the CLI and runs this validator alongside the synthetic fixture tests.
+
+This validates Mermaid syntax/renderability for the checked-in source. It does not verify that every diagram is visually ideal in GitHub's Markdown renderer.
+
+## 7. RFP evaluation plan
 
 Create expert-labeled examples for simple single-clause requirements, compound requirements, negated requirements, numeric thresholds and version constraints, table-based requirements, scanned PDFs and extraction failures, contradictory or stale documentation, and requirements with no supporting evidence.
 
 Measure extraction precision/recall, verdict macro-F1, evidence precision, unsupported-claim rate, reviewer acceptance, and processing failure rate. Report results separately by file type and complexity.
 
-## 6. Security review
+## 8. Security review
 
 ### Secrets and configuration
 - Keep provider keys, API keys, OAuth tokens, webhook URLs, and database credentials out of Git.
@@ -107,7 +148,7 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - Use persistent storage deliberately; local container files may be lost when containers are replaced.
 - Restrict access to internal-only sources and audit sensitive report downloads.
 
-## 7. Deployment-readiness checklist
+## 9. Deployment-readiness checklist
 
 - [ ] Pin and scan dependencies.
 - [ ] Use a non-root container user.
@@ -123,6 +164,6 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - [ ] Run browser extension security and end-to-end tests.
 - [ ] Conduct an authorized security review before production use.
 
-## 8. Current readiness statement
+## 10. Current readiness statement
 
 The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The most important remaining work is a reproducible benchmark, workflow/API contract tests, browser end-to-end validation, and security hardening.
