@@ -52,13 +52,31 @@ Measure:
 
 Compare dense-only, BM25-only, and hybrid RRF on the same fixed test set. Keep the test set stable between experiments so tuning does not become anecdotal.
 
-## 4. RFP evaluation plan
+## 4. Automated portfolio-fixture checks
+
+A lightweight GitHub Actions workflow now runs on changes under `examples/**` and supports manual dispatch:
+
+- `.github/workflows/portfolio-fixtures.yml`
+- `examples/evaluation/test_portfolio_fixtures.py`
+
+The standard-library test suite checks:
+- every source ID referenced by the deterministic RAG trace exists in its synthetic corpus;
+- the authored dense/BM25 rank fixtures fuse to the expected leading evidence source under RRF;
+- the example answers preserve required qualifications and abstention language;
+- RFP summary counts reconcile with the five requirement records;
+- every RFP evidence reference resolves to the report's source register;
+- unclear requirements have a gap and reviewer action;
+- the sample report remains explicitly in draft/review status.
+
+The workflow also executes `rag-trace-demo.py`. These are **portfolio-fixture integrity tests**. They do not call Pinecone, embedding providers, the LLM, the live FastAPI service, n8n, or the browser extension. They must not be described as integration or model-quality tests.
+
+## 5. RFP evaluation plan
 
 Create expert-labeled examples for simple single-clause requirements, compound requirements, negated requirements, numeric thresholds and version constraints, table-based requirements, scanned PDFs and extraction failures, contradictory or stale documentation, and requirements with no supporting evidence.
 
 Measure extraction precision/recall, verdict macro-F1, evidence precision, unsupported-claim rate, reviewer acceptance, and processing failure rate. Report results separately by file type and complexity.
 
-## 5. Security review
+## 6. Security review
 
 ### Secrets and configuration
 - Keep provider keys, API keys, OAuth tokens, webhook URLs, and database credentials out of Git.
@@ -89,7 +107,7 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - Use persistent storage deliberately; local container files may be lost when containers are replaced.
 - Restrict access to internal-only sources and audit sensitive report downloads.
 
-## 6. Deployment-readiness checklist
+## 7. Deployment-readiness checklist
 
 - [ ] Pin and scan dependencies.
 - [ ] Use a non-root container user.
@@ -105,6 +123,6 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - [ ] Run browser extension security and end-to-end tests.
 - [ ] Conduct an authorized security review before production use.
 
-## 7. Current readiness statement
+## 8. Current readiness statement
 
 The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The most important remaining work is a reproducible benchmark, workflow/API contract tests, browser end-to-end validation, and security hardening.
