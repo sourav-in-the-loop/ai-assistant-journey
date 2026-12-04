@@ -104,6 +104,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - [Platform evolution](docs/evolution.md)
 - [Architecture](docs/architecture.md)
 - [Engineering challenges & solutions](docs/engineering-challenges-and-solutions.md)
+- [Results, impact & learnings](docs/results-impact-and-learnings.md)
 - [RAG engineering deep dive](docs/rag-deep-dive.md)
 - [Backend deep dive](docs/backend-deep-dive.md)
 - [PDF ingestion and background processing patterns](docs/pdf-ingestion-patterns.md)
