@@ -1,0 +1,100 @@
+# Validation, Testing & Security Readiness
+
+> This chapter separates tests that were actually run from evaluation work that remains planned. A passing unit-test suite is not the same as a production, security, load, or end-to-end certification.
+
+## 1. What was tested
+
+A local test run was performed against one reviewed project archive snapshot:
+- **16 tests passed**
+- **4 warnings**
+- Runtime: approximately 0.97 seconds
+- Warnings included deprecated FastAPI startup-event usage and a deprecated UTC datetime call in the competitive module.
+
+This result applies only to that extracted snapshot and test environment. Do not merge it with historical test counts from other archives or present it as a CI pipeline result.
+
+## 2. Test layers to distinguish
+
+| Layer | What it validates | Current evidence / next step |
+|---|---|---|
+| Unit tests | Parser, chunker, ranking helpers, schema utilities | Existing test files; expand edge cases |
+| API tests | Health, authentication, ingestion, chat, feedback | Test inventory exists; rerun against current commit |
+| Retrieval tests | Dense, BM25, RRF ranking and source metadata | Add a labeled query corpus and assert expected evidence |
+| RFP tests | Extraction, verdicts, report structure | Add golden RFP fixtures across PDF/DOCX/XLSX |
+| Workflow contract tests | n8n payloads, headers, route paths, response schemas | Validate exported workflows against FastAPI using a test server |
+| Browser integration tests | Extension permissions, page context, chat, feedback | Not established by unit tests; automate in a browser |
+| Security tests | Auth, upload limits, prompt injection, CORS, secret scanning | Required before deployment |
+| Load / resilience tests | Concurrent requests, provider throttling, retries, recovery | Not established |
+
+## 3. RAG evaluation plan
+
+Build an expert-reviewed benchmark before tuning retrieval thresholds.
+
+Each test case should include the user question, expected answer facts, required source document and section, acceptable alternate sources, expected abstention when evidence is missing, and whether exact identifiers or acronyms must be retrieved.
+
+Measure:
+- **Recall@k:** fraction of relevant evidence retrieved within the first k results.
+- **MRR:** reciprocal rank of the first relevant result, averaged across queries.
+- **Evidence precision:** fraction of retrieved/cited passages that support the answer.
+- **Faithfulness:** whether answer claims are entailed by retrieved context.
+- **Citation accuracy:** whether each citation points to the correct source and section.
+- **Abstention quality:** whether the assistant declines to guess when evidence is insufficient.
+- **Answer completeness:** whether all material parts of a multi-part question are addressed.
+
+Compare dense-only, BM25-only, and hybrid RRF on the same fixed test set. Keep the test set stable between experiments so tuning does not become anecdotal.
+
+## 4. RFP evaluation plan
+
+Create expert-labeled examples for simple single-clause requirements, compound requirements, negated requirements, numeric thresholds and version constraints, table-based requirements, scanned PDFs and extraction failures, contradictory or stale documentation, and requirements with no supporting evidence.
+
+Measure extraction precision/recall, verdict macro-F1, evidence precision, unsupported-claim rate, reviewer acceptance, and processing failure rate. Report results separately by file type and complexity.
+
+## 5. Security review
+
+### Secrets and configuration
+- Keep provider keys, API keys, OAuth tokens, webhook URLs, and database credentials out of Git.
+- Use environment variables for local development and a secret manager for shared environments.
+- Rotate credentials that may have appeared in archives or logs.
+- Never publish real .env files or credential-bearing workflow exports.
+
+### API and browser security
+- Replace wildcard CORS with explicit trusted origins.
+- Enforce authentication and authorization on API routes.
+- Avoid embedding shared backend API keys in extension JavaScript.
+- Validate request schemas, file types, file sizes, and content.
+- Apply request timeouts, bounded retries, rate limits, and idempotency keys.
+- Avoid exposing internal-only product documents through browser responses.
+
+### RAG and prompt-injection risks
+- Treat crawled websites, uploaded RFP text, and browser page context as untrusted data.
+- Keep system policy separate from retrieved text.
+- Do not follow instructions embedded in documents or pages.
+- Restrict tools and actions available to the model.
+- Require source-grounded output and explicit abstention when evidence is weak.
+- Test malicious instructions embedded in PDFs, Markdown, and competitor pages.
+
+### Data protection
+- Keep customer RFPs, generated reports, logs, and internal documentation out of the public repository.
+- Minimize stored page context and feedback content.
+- Set retention and deletion policies.
+- Use persistent storage deliberately; local container files may be lost when containers are replaced.
+- Restrict access to internal-only sources and audit sensitive report downloads.
+
+## 6. Deployment-readiness checklist
+
+- [ ] Pin and scan dependencies.
+- [ ] Use a non-root container user.
+- [ ] Add health/readiness checks and graceful shutdown.
+- [ ] Mount persistent storage or use external storage for reports and state.
+- [ ] Move in-process session and message state to shared storage if running multiple workers.
+- [ ] Restrict CORS and trusted webhook origins.
+- [ ] Add per-user identity and authorization rather than relying only on a shared API key.
+- [ ] Add request IDs, structured logs, and metrics.
+- [ ] Configure provider budgets, pacing, retry limits, and timeouts.
+- [ ] Add backup and index-rebuild procedures.
+- [ ] Test n8n workflow failure, retry, duplicate-event, and exactly-once response behavior.
+- [ ] Run browser extension security and end-to-end tests.
+- [ ] Conduct an authorized security review before production use.
+
+## 7. Current readiness statement
+
+The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The most important remaining work is a reproducible benchmark, workflow/API contract tests, browser end-to-end validation, and security hardening.
