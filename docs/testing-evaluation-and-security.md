@@ -140,7 +140,25 @@ The default config expects a `Requirements` worksheet and columns for Requiremen
 
 The checker validates sheet/column presence, duplicate/missing/unexpected requirement IDs, verdict vocabulary and fixture agreement, evidence presence, and reviewer actions. Passing is a structural/fixture check only—not proof of parser recall, extraction completeness, evidence truth, or correct RFP decisions. No real PDF, DOCX, XLSX, or generated workbook has been run in this repository task.
 
-## 9. Security review
+## 9. Browser end-to-end test assets
+
+A Playwright skeleton and manual regression plan are available:
+
+- `playwright.config.ts` — configurable local base URL and browser settings.
+- `tests/e2e/browser-assistant.spec.ts` — mocked chat success and service-error scenarios.
+- `examples/browser-e2e/README.md` — required accessible UI contract, setup instructions, manual extension checklist, and evidence-recording guidance.
+
+The test suite expects an assistant launcher, panel, textbox, send button, and visible error state. Adapt the selectors and mocked route to the actual UI/API contract. Run it only when the frontend or extension host is available. No live browser test has been executed because no running frontend was provided. A mocked test does not validate the real backend, extension permissions, or retrieval quality.
+
+## 10. Security validation assets
+
+- `docs/security-validation-checklist.md` — identity, authorization, upload/parser, RAG injection, browser extension, data-protection, and release-gate review.
+- `examples/security/prompt-injection-test-cases.json` — eight synthetic adversarial inputs with expected safe outcomes.
+- The portfolio fixture test suite validates that the cases have IDs, attack strings, expected outcomes, and severity labels.
+
+These are security test designs, not a penetration test or proof that the model resists prompt injection. They must be executed against an isolated test environment and reviewed. Do not place credentials or customer data in test cases or reports.
+
+## 11. Security review
 
 ### Secrets and configuration
 - Keep provider keys, API keys, OAuth tokens, webhook URLs, and database credentials out of Git.
@@ -171,7 +189,7 @@ The checker validates sheet/column presence, duplicate/missing/unexpected requir
 - Use persistent storage deliberately; local container files may be lost when containers are replaced.
 - Restrict access to internal-only sources and audit sensitive report downloads.
 
-## 10. Deployment-readiness checklist
+## 12. Deployment-readiness checklist
 
 - [ ] Pin and scan dependencies.
 - [ ] Use a non-root container user.
@@ -187,6 +205,6 @@ The checker validates sheet/column presence, duplicate/missing/unexpected requir
 - [ ] Run browser extension security and end-to-end tests.
 - [ ] Conduct an authorized security review before production use.
 
-## 11. Current readiness statement
+## 13. Current readiness statement
 
-The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The most important remaining work is a reproducible benchmark, workflow/API contract tests, browser end-to-end validation, and security hardening.
+The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The remaining validation gap is execution against a running, sanitized environment: live RAG scoring, real RFP files and generated workbooks, browser E2E against the actual extension UI, and security review/penetration testing. The repository now contains test harnesses and checklists for these activities, but their existence must not be presented as completed runtime validation.
