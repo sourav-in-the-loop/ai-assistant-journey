@@ -53,6 +53,12 @@ flowchart TD
 | Chunk size | Not explicitly configured in the described web splitter |
 | Markdown split mode | Not explicitly enabled |
 
+## Historical crawl execution evidence
+
+![Website crawl terminal output](../../assets/screenshots/Screenshot%202026-07-11%20122450.png)
+
+The captured local run reports 162 pages crawled with zero reported errors and 1,876 chunks ingested. These are run-specific terminal figures. They do not prove complete documentation coverage, content quality, deduplication, or current scheduled-crawl health.
+
 ## Why the configuration mismatch matters
 
 The OneDrive path has an explicit 1,200-character chunk size and 150-character overlap. The website path has a 100-character overlap but no explicit chunk size in the supplied node configuration. Relying on a library default makes behaviour version-dependent and makes retrieval comparisons harder.
