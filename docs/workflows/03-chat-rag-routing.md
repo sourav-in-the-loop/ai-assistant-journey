@@ -136,3 +136,11 @@ The supplied design describes Mistral as the primary chat model and Gemma 4 31B 
 ## Security boundary
 
 The source TDD reports unauthenticated webhook entry points. Add authentication, request validation, rate limiting, origin restrictions and payload limits before exposing these endpoints beyond a trusted test environment.
+
+## Evidence-linked response pattern to adopt
+
+A useful reference workflow retrieves a bounded set of chunks, preserves file metadata, asks the model to return references to the chunks it used, and validates the response against a structured schema.
+
+For this assistant, extend the answer contract with `answer`, `citations[]` and `insufficient_evidence`. Each citation should refer to a chunk ID that was actually returned by Pinecone for the current request. A deterministic Code node must reject unknown chunk IDs and discard model-invented URLs or filenames. Keep retrieval count configurable and tune it using a fixed evaluation set rather than assuming a larger topK is always better.
+
+The external PDF template demonstrates the pattern, but its example citation mapping should not be copied verbatim; citation indexes must be mapped to the correct individual retrieved item and verified in code. See [n8n template pattern research](../n8n-template-pattern-research.md#2-make-answers-traceable-to-retrieved-evidence).
