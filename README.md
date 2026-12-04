@@ -111,6 +111,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 <summary><strong>Engineering deep dives</strong></summary>
 
 - [Platform evolution](docs/evolution.md)
+- [Platform research & technology selection](docs/platform-research-and-selection.md)
 - [Architecture](docs/architecture.md)
 - [Engineering challenges & solutions](docs/engineering-challenges-and-solutions.md)
 - [Results, impact & learnings](docs/results-impact-and-learnings.md)
