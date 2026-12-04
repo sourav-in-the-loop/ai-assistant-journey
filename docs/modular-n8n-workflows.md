@@ -173,6 +173,12 @@ The export contains a sticky note describing possible Microsoft Teams, email, an
 6. **Incremental integration:** delivery channels and reporting destinations can be connected later without redesigning the core workflow.
 7. **Honest operational status:** an exported workflow definition demonstrates intended structure and configuration, but does not by itself prove successful credentials, active schedules, production deployment, or end-to-end execution.
 
+## Workflow map
+
+![Five n8n workflows connected to FastAPI](../assets/n8n-fastapi-workflow-blueprints.svg)
+
+See the [full workflow blueprint guide](workflow-blueprints.md) for node-by-node paths, API contracts, and implementation caveats.
+
 ## What this architecture improves—and what it does not guarantee
 
 **Improves:** separation of concerns, readability, targeted debugging, independent scheduling, and the ability to extend one capability at a time.
