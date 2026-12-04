@@ -95,3 +95,11 @@ The TDD describes a **Manual Trigger** and explicitly says automatic OneDrive ch
 ## Security boundary
 
 Never publish OneDrive folder IDs, tenant identifiers, OAuth tokens, private document names, or internal product documents. Use synthetic Markdown fixtures in public demonstrations.
+
+## Re-ingestion pattern to adopt
+
+A useful pattern in the external template collection is source-version replacement: identify all chunks belonging to a document by a stable metadata ID, then refresh that document's indexed representation rather than blindly appending another copy.
+
+For this workflow, use a stable OneDrive file ID as `source_id`, plus a normalized-content hash. Skip unchanged files. For changed files, write a new version with deterministic chunk IDs, verify the new chunk count, then retire the previous version. A simple delete-before-insert sequence is easier to build but can leave a document temporarily absent if insertion fails; versioned activation is safer where the index design supports it.
+
+The reference example uses Supabase, not Pinecone, so its exact delete node and query syntax are not portable. Reuse the lifecycle idea, not the provider-specific implementation. See [n8n template pattern research](../n8n-template-pattern-research.md#1-make-document-ingestion-idempotent).
