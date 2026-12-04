@@ -60,6 +60,7 @@ GitHub README previews support animated GIFs. For longer video demonstrations, t
 - [Evolution and platform experiments](docs/evolution.md)
 - [Architecture](docs/architecture.md)
 - [Lessons learned](docs/lessons-learned.md)
+- [RAG engineering deep dive](docs/rag-deep-dive.md)
 
 The initial overview, evolution, architecture, and lessons-learned pages are now available. More evidence and sanitized demos will be added incrementally.
 
