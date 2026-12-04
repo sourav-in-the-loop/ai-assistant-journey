@@ -49,6 +49,14 @@ The extension is intended to make competitive research contextual: open the floa
 
 **Evidence matters:** “Not found in reviewed sources” must not be treated as proof that a feature does not exist. Comparisons need caveats and human validation before external use.
 
+## Product demonstration
+
+<p align="center">
+  <img src="assets/demo-walkthrough.svg" alt="Four-stage demo: product question, RFP analysis, browser battlecard, and feedback loop" width="100%"/>
+</p>
+
+Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkthrough.md), including sample product Q&A, RFP requirement assessments, competitor battlecards, feedback, and a live-demo script. All sample names and outputs are fictional and clearly labelled.
+
 ## Architecture snapshot
 
 <p align="center">
@@ -94,6 +102,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 
 - [Product vision and user journeys](docs/product-vision-and-user-journeys.md)
 - [Browser assistant and competitive battlecards](docs/browser-assistant-and-battlecards.md)
+- [Product demonstration & feature walkthrough](docs/demo-and-feature-walkthrough.md)
 - [Project overview](docs/overview.md)
 
 </details>
