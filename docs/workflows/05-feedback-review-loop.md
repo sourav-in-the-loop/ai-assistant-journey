@@ -6,6 +6,10 @@ Capture user ratings for generated answers, persist positive feedback, and route
 
 That final behaviour is a significant quality-control decision: a positive rating is a signal, not proof that an answer is factually correct.
 
+![Feedback review and knowledge governance](../../assets/feedback-knowledge-governance.svg)
+
+The governance diagram shows the safer target state: keep raw feedback separate, route corrections through human review, and promote only approved knowledge.
+
 ## Workflow diagram
 
 ```mermaid
