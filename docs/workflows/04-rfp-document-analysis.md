@@ -2,6 +2,8 @@
 
 ## Objective
 
+The architecture-level walkthrough is shown in the [RFP Analysis Engine](../rfp-analysis-engine.md). A historical UI capture records a 90-requirement spreadsheet being accepted and a first batch of 10 being queued. Because the source image exposes the uploaded filename, it is intentionally not embedded in the public gallery until a redacted capture is available. This intake message must not be interpreted as proof of completed analysis or verified report quality.
+
 Accept an RFP file, extract its content according to file type, normalize the extracted text, and pass it to the shared AI agent for a structured first-pass analysis.
 
 This is a decision-support workflow. It is not an automated legal, compliance, contractual or sales approval.
