@@ -120,3 +120,9 @@ Use data minimization: retain only the question/answer context required for revi
 ## Security and operational notes
 
 The source TDD reports the feedback webhook as unauthenticated. Require authentication, rate limiting and payload validation. Protect reviewer email addresses and spreadsheet identifiers. Do not expose raw feedback content in public examples.
+
+## Event integrity and knowledge promotion
+
+The external pattern collection includes a signed-webhook guard that validates the raw request body signature, timestamp freshness, content type and event ID before business logic. This is a good server-to-server pattern, but do not embed a long-lived HMAC secret in a browser extension: extension packages are public clients. Use a short-lived backend-issued token or gateway authentication for extension traffic, and use HMAC/OAuth/API credentials for trusted server-to-server events. Persist event IDs to prevent duplicate feedback writes; a timestamp window alone does not prevent duplicate delivery.
+
+The reference QA-gate pattern also reinforces an important rule for this feedback design: a positive rating is not approval to publish knowledge. Store feedback separately, route corrections through human review, and only promote reviewed content into the authoritative knowledge base. See [n8n template pattern research](../n8n-template-pattern-research.md#5-authenticate-webhooks-before-business-logic).
