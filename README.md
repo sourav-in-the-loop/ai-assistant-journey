@@ -62,6 +62,7 @@ GitHub README previews support animated GIFs. For longer video demonstrations, t
 - [Lessons learned](docs/lessons-learned.md)
 - [RAG engineering deep dive](docs/rag-deep-dive.md)
 - [Backend deep dive (52-file RAR review)](docs/backend-deep-dive.md)
+- [PDF ingestion and background processing patterns](docs/pdf-ingestion-patterns.md)
 
 The initial overview, evolution, architecture, and lessons-learned pages are now available. More evidence and sanitized demos will be added incrementally.
 
