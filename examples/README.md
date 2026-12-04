@@ -9,12 +9,12 @@ This directory contains fictional, self-contained examples for exploring the ass
 | Example | What it demonstrates |
 |---|---|
 | [Synthetic product knowledge base](synthetic-product-knowledge-base.md) | Source-aware facts, metadata, and evidence boundaries |
-| [Synthetic RFP analysis](synthetic-rfp-and-analysis.md) | Requirement extraction, verdicts, confidence, evidence, and reviewer action |
+| [Synthetic RFP analysis](synthetic-rfp-and-analysis.md) | Requirement extraction, verdicts, confidence, evidence, and reviewer action |\n| [Requirement-level RFP walkthrough](synthetic-rfp-analysis-walkthrough.md) | A complete fictional assessment with five requirements, reviewer actions, and an approval boundary |
 | [Competitor battlecard](competitor-battlecard-example.md) | Page-claim extraction, comparable product evidence, and careful caveats |
 
 ## Evaluation fixtures
 
-A small [retrieval smoke-test dataset](evaluation/retrieval-smoke-tests.json) defines expected source IDs, expected answer behaviour, and failure modes such as unsupported precision and scope confusion. It is a test-design fixture, not a measured benchmark.
+Two complementary retrieval fixtures are available: the original [retrieval smoke tests](evaluation/retrieval-smoke-tests.json) and the [synthetic product-knowledge smoke tests](evaluation/synthetic-product-knowledge-smoke-tests.json). They define expected source IDs, answer behaviour, and failure modes such as unsupported precision, scope confusion, and treating missing evidence as proof of absence. They are test-design fixtures, not measured benchmarks.
 
 ## Suggested walkthrough
 
@@ -22,7 +22,7 @@ A small [retrieval smoke-test dataset](evaluation/retrieval-smoke-tests.json) de
 2. Ask a question whose answer is not present. The expected behaviour is to say that the reviewed sources do not establish the answer.
 3. Review the RFP example and inspect how each requirement is assessed independently.
 4. Review the battlecard and notice that a competitor's claim is not treated as proof that the competing product lacks the capability.
-5. Use the examples as fixtures when designing repeatable evaluation cases.
+6. Use the examples as fixtures when designing repeatable evaluation cases.
 
 ## Evaluation ideas
 
