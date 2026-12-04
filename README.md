@@ -35,6 +35,8 @@ For a focused portfolio review, follow this sequence:
 7. [Engineering challenges](docs/engineering-challenges-and-solutions.md) and [testing/security readiness](docs/testing-evaluation-and-security.md) — what was learned, validated, and left open.
 8. [Five-minute portfolio demo script](docs/portfolio-demo-script.md) — a recruiter-friendly walkthrough with honest evidence boundaries.
 
+The [live RAG evaluation harness](examples/evaluation/live-rag-eval.py) includes configurable endpoint/auth settings, a six-question smoke set, and a JSON result report. Its metric boundaries and setup instructions are documented in [Validation, Testing & Security Readiness](docs/testing-evaluation-and-security.md). The repository CI also parses and renders all fenced Mermaid diagrams using Mermaid CLI.
+
 ## Product journey
 
 <p align="center">
