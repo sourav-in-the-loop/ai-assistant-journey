@@ -5,26 +5,49 @@
 
 <p align="center">
   <strong>Research • Build • Debug • Improve</strong><br/>
-  An evolving engineering portfolio on building an AI-powered knowledge and RFP analysis assistant.
+  An evolving engineering portfolio: from an internal RFP bot to an AI-powered product knowledge, RFP analysis, and competitive intelligence assistant.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Status-Actively%20Evolving-0f766e?style=for-the-badge" alt="Actively evolving"/>
-  <img src="https://img.shields.io/badge/Focus-RAG%20%7C%20RFP%20%7C%20Automation-2563eb?style=for-the-badge" alt="RAG, RFP, Automation"/>
+  <img src="https://img.shields.io/badge/Focus-RAG%20%7C%20RFP%20%7C%20Battlecards-2563eb?style=for-the-badge" alt="RAG, RFP, battlecards"/>
   <img src="https://img.shields.io/badge/Portfolio-Engineering%20Journey-475569?style=for-the-badge" alt="Engineering journey"/>
 </p>
 
-> **Project status:** This repository records research, experiments, implemented components, debugging, and work in progress. It is intentionally not presented as a finished, production-ready product.
+> **Project status:** This repository documents research, experiments, implementation snapshots, debugging decisions, and work in progress. It is intentionally not presented as a finished, production-ready product.
 
-## At a glance
+## The idea in 60 seconds
 
-The project explores how Product, Sales, and Support teams can find reliable answers about product capabilities and technical requirements, while reducing avoidable escalations to Product Managers.
+The project started with a simple problem: customer-facing teams often need Product Managers or subject-matter experts to answer product questions and validate RFP requirements. Useful information exists, but it is spread across published documentation, internal references, and individual team knowledge.
 
-| Knowledge assistant | RFP analysis |
+The goal grew into an internal assistant that helps teams **find, compare, verify, and use product knowledge**—with evidence and human review where needed.
+
+## Product journey
+
+<p align="center">
+  <img src="assets/product-journey-map.svg" alt="Product journey from internal coordination problem to two-source knowledge, RAG, RFP analysis, browser assistant and battlecards" width="100%"/>
+</p>
+
+### Four connected capabilities
+
+| Capability | What it is intended to do |
 |---|---|
-| Retrieve information from documentation and approved web content | Extract and organize requirements from RFP files |
-| Ground responses in relevant context | Assess evidence as Present / Partial / Absent / Unclear |
-| Surface uncertainty and documentation gaps | Highlight areas requiring human validation |
+| **Product Knowledge Assistant** | Answer internal product questions using published website content and approved supplementary documentation, with source references. |
+| **RFP Analysis** | Extract requirements from customer RFPs and assess them as Present, Partial, Absent, or Unclear against available product evidence. |
+| **Browser Assistant** | Provide a draggable floating assistant that can use relevant context from the webpage currently being viewed. |
+| **Competitive Battlecards** | On a competitor product page, map competitor claims against our product's documented capabilities and produce a source-linked comparison for human review. |
+
+A separate competitive-intelligence workflow also explores recurring competitor updates and weekly digests.
+
+## How the browser battlecard is intended to work
+
+<p align="center">
+  <img src="assets/browser-battlecard-flow.svg" alt="Browser extension battlecard workflow: competitor page context, product evidence retrieval, structured comparison and human review" width="100%"/>
+</p>
+
+The extension is intended to make competitive research contextual: open the floating assistant on a competitor's website, extract relevant page claims, retrieve corresponding evidence about our product, and generate a battlecard with source links on both sides.
+
+**Evidence matters:** “Not found in reviewed sources” must not be treated as proof that a feature does not exist. Comparisons need caveats and human validation before external use.
 
 ## Architecture snapshot
 
@@ -32,67 +55,90 @@ The project explores how Product, Sales, and Support teams can find reliable ans
   <img src="assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
 </p>
 
-*Conceptual overview. The detailed documentation distinguishes implemented components from experiments, placeholders, and planned integrations.*
+The knowledge foundation combines two source families:
+
+1. **Published product website:** selected documentation pages crawled, extracted, and indexed with source URLs.
+2. **Internal supplementary references:** approved Markdown documentation and whitepapers ingested from managed cloud storage, with source metadata.
+
+The reviewed backend snapshot includes hybrid retrieval using dense vector search and BM25 keyword search, combined with Reciprocal Rank Fusion (RRF). The architecture and RAG documents explain the implementation and its limitations.
 
 ## The engineering journey
 
-The work evolved through multiple approaches rather than following one fixed architecture.
+The project evolved through successive platform experiments, each shaped by practical constraints:
 
-| Area | What this portfolio covers |
-|---|---|
-| Platform exploration | Copilot Studio, Power Automate, Flowise, and n8n experiments |
-| Knowledge ingestion | Document processing, Markdown preparation, chunking, metadata, and indexing |
-| Retrieval engineering | Vector search, keyword retrieval, hybrid retrieval, and relevance improvements |
-| RFP analysis | Requirement extraction, structured analysis, evidence, and report generation |
-| Backend | FastAPI services, API boundaries, and integration experiments |
-| Browser experience | Browser extension concept and implementation |
-| Reliability | Debugging, fallback handling, testing, and known limitations |
+| Stage | What was explored | Why the approach evolved |
+|---|---|---|
+| Initial Microsoft Copilot experiment | A basic product / EPP RFP bot using an Office-account offering | Access, customization, and reliability constraints |
+| Copilot Studio | Custom knowledge sources, instructions, agent behaviour, model options, and external-model exploration | Paid licensing / usage constraints |
+| Power Automate | Document-oriented flows and AI-assisted automation | Prototype progress, but source-count and licensing limits |
+| Flowise | Visual RAG workflow exploration and platform research | Compared extensibility and open-source options |
+| n8n | Modular workflow orchestration for ingestion, chat, feedback, freshness, and competitive research | Greater workflow control and extensibility; security concerns motivated a more controlled self-hosted/backend direction |
+| FastAPI + RAG backend | Dedicated APIs and core retrieval, RFP, ingestion, feedback, and competitive services | Separate orchestration from application logic |
+
+See [Platform Evolution](docs/evolution.md) for the detailed progression and [Product Vision & User Journeys](docs/product-vision-and-user-journeys.md) for the problem, teams, and end-to-end workflows.
+
+## Engineering areas documented
+
+- **Knowledge ingestion:** website crawling, Markdown preparation, chunking, metadata, and indexing.
+- **Retrieval engineering:** vector search, BM25, hybrid retrieval, RRF, relevance tuning, and grounding.
+- **RFP analysis:** PDF/DOCX/XLSX/text parsing, requirement-level assessment, evidence, and uncertainty.
+- **Workflow orchestration:** modular n8n workflows with independent triggers and FastAPI service boundaries.
+- **Backend:** FastAPI routes, provider integrations, vector-store fallback, and supporting services.
+- **Browser experience:** page-context assistant and competitive battlecard workflow.
+- **Quality and reliability:** feedback collection, testing, fallback handling, debugging, and known limitations.
 
 ## Explore the repository
 
 <details open>
-<summary><strong>Technical documentation</strong></summary>
+<summary><strong>Product and experience</strong></summary>
 
+- [Product vision and user journeys](docs/product-vision-and-user-journeys.md)
+- [Browser assistant and competitive battlecards](docs/browser-assistant-and-battlecards.md)
 - [Project overview](docs/overview.md)
-- [Evolution and platform experiments](docs/evolution.md)
+
+</details>
+
+<details>
+<summary><strong>Engineering deep dives</strong></summary>
+
+- [Platform evolution](docs/evolution.md)
 - [Architecture](docs/architecture.md)
 - [RAG engineering deep dive](docs/rag-deep-dive.md)
 - [Backend deep dive](docs/backend-deep-dive.md)
 - [PDF ingestion and background processing patterns](docs/pdf-ingestion-patterns.md)
-- [Modular n8n workflows: maintainability and orchestration](docs/modular-n8n-workflows.md)
+- [Modular n8n workflows](docs/modular-n8n-workflows.md)
 - [Lessons learned](docs/lessons-learned.md)
 
 </details>
 
-## Current progress
+## Current evidence and status
 
-- **Explored:** multiple low-code and orchestration approaches.
-- **Implemented / tested:** selected ingestion, retrieval, backend, and extension components are represented in the project materials and will be documented with evidence.
-- **In progress:** consolidating the history, validating artifacts, improving documentation, and preparing sanitized demonstrations.
-- **Planned:** curated GIF/video walkthroughs, additional evaluation evidence, and clearer setup instructions.
+- **Source-reviewed:** FastAPI backend, retrieval services, RFP parsing/analysis, and five n8n workflow exports were present in the reviewed project snapshot.
+- **Workflow-defined:** document ingestion, chat, feedback, documentation freshness, and weekly competitive digest paths are represented in n8n exports.
+- **Browser source present:** extension source folders were included in the reviewed archive; full battlecard behaviour still needs end-to-end validation.
+- **Locally tested:** one reviewed archive snapshot passed **16 tests**, with **4 warnings**. This is not deployment, security, load, or end-to-end integration certification.
+- **Still being documented:** platform screenshots, sanitized workflow visuals, reproducible demos, and feature-by-feature validation.
 
-A feature is not considered complete merely because it appears in a diagram or plan. Where evidence is incomplete, the documentation says so.
+A diagram or prompt is not proof of a working feature. The documentation distinguishes implementation evidence from experiments, placeholders, and planned behaviour.
 
 ## Repository structure
 
 ```text
 ai-assistant-journey/
-├── docs/          # Architecture, RAG, backend, workflow and lessons
-├── platforms/     # Platform-specific experiments (being documented)
-├── backend/       # Reviewed backend source (to be added after sanitization)
-├── extension/     # Browser extension source (to be added after review)
-└── assets/        # Banners, diagrams, screenshots and demo media
+├── docs/       # Product vision, platform evolution, RAG, backend and workflows
+├── assets/     # Banners, architecture visuals and journey diagrams
+├── platforms/  # Platform-specific experiments (being documented)
+├── backend/    # Reviewed backend source (to be added after sanitization)
+└── extension/  # Browser extension source (to be added after review)
 ```
 
-## Demos and visuals
+## Security and publication boundary
 
-Sanitized screenshots, animated GIFs, and short walkthroughs will be added under `assets/`. For longer videos, the README will use a preview image or GIF linking to the full recording.
-
-Before publishing any demo, remove secrets, internal URLs, tenant identifiers, customer information, and confidential product/company details.
+The public portfolio intentionally uses generic product/vendor language. Do not publish raw workflow exports, environment files, API keys, webhook IDs, private URLs, internal product documentation, customer RFPs, reports, tenant identifiers, or identifiable screenshots. Any demo should use synthetic or explicitly approved content.
 
 ## Important note
 
-This is a learning and engineering journey portfolio. It includes a mix of research, prototypes, partial implementations, and planned work. It does not claim that every component is deployed, production-ready, or currently operational.
+This is an engineering journey portfolio—not a claim that every component is deployed, production-ready, or currently operational. Its purpose is to show the problem-solving process, architectural reasoning, implementation work, trade-offs, and lessons learned.
 
 ---
 
