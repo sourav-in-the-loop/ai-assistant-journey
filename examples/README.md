@@ -17,6 +17,11 @@ This directory contains fictional, self-contained examples for exploring the ass
 
 Start with the [end-to-end RAG trace](rag-end-to-end-walkthrough.md) to follow a question through source metadata, candidate retrieval rankings, Reciprocal Rank Fusion, evidence selection, answer grounding, and an insufficient-evidence case. The accompanying [JSON fixture](evaluation/rag-trace-demo.json) and [Python trace runner](evaluation/rag-trace-demo.py) are deterministic and runnable with the Python standard library. Their candidate rankings are authored fixtures, not live Pinecone/BM25 outputs or measured model results.
 
+## Complete evidence demonstrations
+
+- [Requirement-level RFP traceability report](rfp-traceability-report.md) — five fictional requirements with normalized clauses, source excerpts, verdict rationale, confidence basis, gaps, reviewer actions, and a machine-readable [JSON companion](rfp-traceability-report.json).
+- [Browser page-context to battlecard walkthrough](browser-page-context-battlecard-walkthrough.md) — bounded page-context payload, trust boundary, prompt-injection example, claim normalization, product evidence mapping, and human review gate.
+
 ## Evaluation fixtures
 
 The [synthetic product-knowledge smoke-test dataset](evaluation/synthetic-product-knowledge-smoke-tests.json) contains six cases with expected source IDs, expected answer behaviour, and explicit failure conditions. It tests source retrieval, product-scope boundaries, unsupported precision, and appropriate abstention.
