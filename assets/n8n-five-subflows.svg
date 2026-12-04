@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+<title id="title">Five logical flows inside the 57-node n8n assistant workflow</title>
+<desc id="desc">A technical overview showing document ingestion, website crawling, chat and RAG, RFP extraction, and feedback review connecting through n8n to Pinecone and model services.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#182a3d"/></linearGradient>
+  <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#245b78"/><stop offset="1" stop-color="#173b57"/></linearGradient>
+  <style>
+    .h{font:700 30px Arial,sans-serif;fill:#f4f7fb}.sub{font:16px Arial,sans-serif;fill:#b9c8d8}
+    .lane{fill:#1d2d40;stroke:#496078;stroke-width:1.5}.node{fill:#263e55;stroke:#64809a;stroke-width:1.2}
+    .accent{fill:#143f45;stroke:#39a89a;stroke-width:1.5}.warn{fill:#493a25;stroke:#c99b4b;stroke-width:1.5}
+    .t{font:600 17px Arial,sans-serif;fill:#f3f6fa}.small{font:14px Arial,sans-serif;fill:#c3d0dc}
+    .tiny{font:12px Arial,sans-serif;fill:#9fb2c4}.arrow{stroke:#8fb0c7;stroke-width:2.2;fill:none;marker-end:url(#arr)}
+  </style>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#8fb0c7" stroke-width="1.2"/></marker>
+</defs>
+<rect width="1440" height="920" rx="28" fill="url(#bg)"/>
+<text x="64" y="68" class="h">Inside the 57-node n8n assistant</text>
+<text x="64" y="100" class="sub">Five logical sub-flows · one shared workflow · one shared vector index in the documented snapshot</text>
+
+<!-- left lanes -->
+<rect x="55" y="145" width="785" height="650" rx="20" class="lane"/>
+<text x="82" y="184" class="t">01 — Source ingestion</text>
+<rect x="82" y="215" width="335" height="210" rx="14" class="node"/>
+<text x="104" y="247" class="t">OneDrive Markdown</text>
+<text x="104" y="279" class="small">Manual trigger</text>
+<text x="104" y="307" class="small">Get files → filter .md → download</text>
+<text x="104" y="335" class="small">Section extraction → loop → chunks</text>
+<text x="104" y="383" class="tiny">1,200 chars · 150 overlap · Markdown mode</text>
+<rect x="445" y="215" width="365" height="210" rx="14" class="node"/>
+<text x="467" y="247" class="t">Firecrawl website path</text>
+<text x="467" y="279" class="small">Manual trigger → submit crawl</text>
+<text x="467" y="307" class="small">Wait / poll → Markdown results</text>
+<text x="467" y="335" class="small">Section extraction → loop → chunks</text>
+<text x="467" y="383" class="tiny">100 overlap · chunk size not explicit</text>
+<path d="M250 425 V470 H435" class="arrow"/><path d="M625 425 V470 H435" class="arrow"/>
+<rect x="270" y="480" width="330" height="72" rx="14" class="accent"/>
+<text x="435" y="510" text-anchor="middle" class="t">Mistral embeddings</text>
+<text x="435" y="532" text-anchor="middle" class="tiny">Document and web vectors</text>
+<path d="M435 552 V590" class="arrow"/>
+<rect x="270" y="600" width="330" height="85" rx="14" class="accent"/>
+<text x="435" y="634" text-anchor="middle" class="t">Pinecone · shared index</text>
+<text x="435" y="659" text-anchor="middle" class="tiny">Docs + website + positive feedback</text>
+
+<!-- right lanes -->
+<rect x="875" y="145" width="510" height="650" rx="20" class="lane"/>
+<text x="902" y="184" class="t">02 — User-facing intelligence</text>
+<rect x="902" y="215" width="215" height="125" rx="14" class="node"/>
+<text x="920" y="247" class="t">Chat Q&amp;A</text>
+<text x="920" y="275" class="small">Webhook / Chat Trigger</text>
+<text x="920" y="301" class="small">Intent → AI Agent</text>
+<text x="920" y="323" class="tiny">Memory: 20 turns</text>
+<rect x="1140" y="215" width="215" height="125" rx="14" class="node"/>
+<text x="1158" y="247" class="t">RFP analysis</text>
+<text x="1158" y="275" class="small">Upload → file router</text>
+<text x="1158" y="301" class="small">PDF / image OCR / XLSX</text>
+<text x="1158" y="323" class="tiny">Merge → agent → response</text>
+<path d="M1010 340 V385 H1125" class="arrow"/>
+<path d="M1245 340 V385 H1125" class="arrow"/>
+<rect x="970" y="395" width="310" height="80" rx="14" class="accent"/>
+<text x="1125" y="428" text-anchor="middle" class="t">Shared AI Agent</text>
+<text x="1125" y="451" text-anchor="middle" class="tiny">Mistral primary · Gemma fallback</text>
+<path d="M1125 475 V515" class="arrow"/>
+<rect x="970" y="525" width="310" height="90" rx="14" class="node"/>
+<text x="1125" y="560" text-anchor="middle" class="t">Retrieval + tools</text>
+<text x="1125" y="585" text-anchor="middle" class="small">Pinecone topK 15 · Tavily fallback</text>
+<path d="M970 570 H840" class="arrow"/>
+<text x="905" y="555" class="tiny" text-anchor="middle">query</text>
+<path d="M840 645 H970" class="arrow"/>
+<text x="905" y="631" class="tiny" text-anchor="middle">evidence</text>
+
+<rect x="902" y="665" width="215" height="95" rx="14" class="warn"/>
+<text x="920" y="697" class="t">Feedback</text>
+<text x="920" y="725" class="small">Upvote → log + re-embed</text>
+<text x="920" y="747" class="tiny">Same index in source snapshot</text>
+<rect x="1140" y="665" width="215" height="95" rx="14" class="warn"/>
+<text x="1158" y="697" class="t">Downvote</text>
+<text x="1158" y="725" class="small">Review queue + email alert</text>
+<text x="1158" y="747" class="tiny">Human review required</text>
+<path d="M1125 615 V645 H1010 V665" class="arrow"/>
+<path d="M1125 645 H1245 V665" class="arrow"/>
+
+<text x="64" y="850" class="small">Architecture snapshot, not a live execution trace. Security, retry, session-isolation and intent-routing gaps are documented separately.</text>
+<text x="64" y="878" class="tiny">Sanitized portfolio diagram · internal identifiers and credentials intentionally omitted</text>
+</svg>
