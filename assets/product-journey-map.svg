@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="t d">
+<title id="t">AI assistant product journey</title><desc id="d">A visual map from internal team coordination problem through two-source product knowledge, hybrid retrieval, RFP analysis, browser battlecards, and feedback.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#142b45"/></linearGradient>
+ <linearGradient id="a" x2="1" y2="1"><stop stop-color="#174b65"/><stop offset="1" stop-color="#18365a"/></linearGradient>
+ <linearGradient id="b" x2="1" y2="1"><stop stop-color="#174e49"/><stop offset="1" stop-color="#183d4d"/></linearGradient>
+ <linearGradient id="c" x2="1" y2="1"><stop stop-color="#49345f"/><stop offset="1" stop-color="#26365e"/></linearGradient>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="#6fe0d0"/></marker>
+ <style>
+ text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf6ff}.muted{fill:#a9bfd3}.eyebrow{font-size:17px;font-weight:700;letter-spacing:3px;fill:#7de6d7}.head{font-size:28px;font-weight:700}.body{font-size:19px}.small{font-size:16px}.card{stroke:#6686a5;stroke-opacity:.35;stroke-width:1.5}
+ </style>
+</defs>
+<rect width="1600" height="1040" rx="28" fill="url(#bg)"/>
+<g opacity=".16" stroke="#8ab0ca"><path d="M0 100H1600M0 200H1600M0 300H1600M0 400H1600M0 500H1600M0 600H1600M0 700H1600M0 800H1600M0 900H1600"/><path d="M100 0V1040M200 0V1040M300 0V1040M400 0V1040M500 0V1040M600 0V1040M700 0V1040M800 0V1040M900 0V1040M1000 0V1040M1100 0V1040M1200 0V1040M1300 0V1040M1400 0V1040M1500 0V1040"/></g>
+<text x="70" y="70" class="eyebrow">THE PRODUCT JOURNEY</text>
+<text x="70" y="122" font-size="43" font-weight="750">From an RFP bot to an AI product intelligence workspace</text>
+<text x="70" y="160" class="body muted">One knowledge foundation. Multiple internal workflows. Evidence before decisions.</text>
+<!-- problem -->
+<rect x="70" y="205" width="1460" height="125" rx="20" fill="#172a42" class="card"/>
+<text x="105" y="247" class="eyebrow">THE ORIGINAL PROBLEM</text>
+<text x="105" y="286" class="head">Customer query / RFP</text>
+<path d="M480 270H570" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<text x="605" y="260" class="head">Support research</text>
+<path d="M850 270H940" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<text x="975" y="260" class="head">PM escalation</text>
+<path d="M1220 270H1300" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<text x="1330" y="260" class="head" font-size="22">Customer reply</text>
+<text x="605" y="300" class="small muted">Repeated effort • waiting • scattered knowledge</text>
+<!-- sources -->
+<text x="70" y="390" class="eyebrow">01 / KNOWLEDGE FOUNDATION</text>
+<rect x="70" y="420" width="440" height="150" rx="18" fill="url(#a)" class="card"/>
+<text x="105" y="465" class="head">Published product website</text>
+<text x="105" y="505" class="body muted">Crawl • extract • preserve URL</text>
+<text x="105" y="538" class="small muted">Public, published product information</text>
+<rect x="570" y="420" width="440" height="150" rx="18" fill="url(#b)" class="card"/>
+<text x="605" y="465" class="head">Internal supplementary docs</text>
+<text x="605" y="505" class="body muted">OneDrive • Markdown • metadata</text>
+<text x="605" y="538" class="small muted">Approved whitepapers and deeper references</text>
+<path d="M510 495H1090M1010 495H1090" stroke="#6fe0d0" stroke-width="3" fill="none"/>
+<rect x="1090" y="420" width="440" height="150" rx="18" fill="#1c3854" class="card"/>
+<text x="1125" y="465" class="head">Unified knowledge layer</text>
+<text x="1125" y="505" class="body muted">Chunking • embeddings • metadata</text>
+<text x="1125" y="538" class="small muted">Vector search + BM25 + RRF</text>
+<path d="M1310 570V620" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<!-- capability cards -->
+<text x="70" y="660" class="eyebrow">02 / USER-FACING CAPABILITIES</text>
+<rect x="70" y="690" width="340" height="205" rx="18" fill="url(#a)" class="card"/>
+<text x="100" y="735" class="head">Knowledge assistant</text>
+<text x="100" y="780" class="body muted">Question → evidence</text>
+<text x="100" y="815" class="body muted">→ source-linked answer</text>
+<text x="100" y="860" class="small" fill="#7de6d7">Support • Product • Sales</text>
+<rect x="445" y="690" width="340" height="205" rx="18" fill="url(#b)" class="card"/>
+<text x="475" y="735" class="head">RFP analysis</text>
+<text x="475" y="780" class="body muted">Requirements → evidence</text>
+<text x="475" y="815" class="body muted">→ Present / Partial /</text>
+<text x="475" y="845" class="body muted">Absent / Unclear</text>
+<rect x="820" y="690" width="340" height="205" rx="18" fill="url(#c)" class="card"/>
+<text x="850" y="735" class="head">Browser assistant</text>
+<text x="850" y="780" class="body muted">Draggable bubble</text>
+<text x="850" y="815" class="body muted">Current page context</text>
+<text x="850" y="860" class="small" fill="#c7b5ff">Ask while browsing</text>
+<rect x="1195" y="690" width="335" height="205" rx="18" fill="#3d344d" class="card"/>
+<text x="1225" y="735" class="head">Battlecards</text>
+<text x="1225" y="780" class="body muted">Competitor claims</text>
+<text x="1225" y="815" class="body muted">↔ our product evidence</text>
+<text x="1225" y="860" class="small" fill="#d5c4ff">Source-linked comparison</text>
+<!-- feedback and review -->
+<path d="M240 895V930H1360V895" fill="none" stroke="#6fe0d0" stroke-width="2.5" stroke-dasharray="8 8"/>
+<rect x="70" y="940" width="1460" height="70" rx="16" fill="#172a42" class="card"/>
+<text x="105" y="982" class="head">Human review when needed</text>
+<text x="600" y="982" class="body muted">Feedback logging • quality review • documentation improvements</text>
+</g></svg>
