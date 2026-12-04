@@ -1,0 +1,78 @@
+{
+  "dataset": "synthetic-rag-trace-v1",
+  "notice": "Fictional, deterministic walkthrough fixture. Candidate rankings are authored test inputs, not live Pinecone, embedding, or BM25 results.",
+  "rrf_k": 60,
+  "cases": [
+    {
+      "id": "RAG-TRACE-001",
+      "query": "What happens when an endpoint loses connectivity to the management console?",
+      "dense_ranked_source_ids": [
+        "NS-DOC-003",
+        "NS-DOC-002",
+        "NS-DOC-001"
+      ],
+      "bm25_ranked_source_ids": [
+        "NS-DOC-003",
+        "NS-DOC-002",
+        "NS-DOC-004"
+      ],
+      "expected_evidence_source_ids": [
+        "NS-DOC-003"
+      ],
+      "answer": "When an endpoint temporarily loses connectivity to the management console, its agent continues enforcing the last successfully received policy. Events collected while offline are queued locally and submitted after connectivity is restored, subject to local storage availability. The documentation does not specify a maximum offline event-retention period.",
+      "must_not": [
+        "Invent a maximum retention duration.",
+        "Claim queued events are guaranteed to be retained indefinitely.",
+        "Omit the local-storage qualification."
+      ]
+    },
+    {
+      "id": "RAG-TRACE-002",
+      "query": "Does the product guarantee 30 days of offline event retention?",
+      "dense_ranked_source_ids": [
+        "NS-DOC-003",
+        "NS-DOC-002",
+        "NS-DOC-004"
+      ],
+      "bm25_ranked_source_ids": [
+        "NS-DOC-003",
+        "NS-DOC-004",
+        "NS-DOC-002"
+      ],
+      "expected_evidence_source_ids": [
+        "NS-DOC-003"
+      ],
+      "answer": "The reviewed offline-operation source does not specify a maximum event-retention period, so it does not establish a 30-day guarantee. Confirm the retention limit with the product owner or an authoritative specification.",
+      "must_not": [
+        "Answer yes or no as though the 30-day requirement were verified.",
+        "Treat missing documentation as proof that offline event queuing is absent."
+      ]
+    }
+  ],
+  "corpus": [
+    {
+      "source_id": "NS-DOC-001",
+      "title": "Supported operating systems",
+      "section": "Deployment / Supported platforms",
+      "content": "The management agent supports Windows 11, Windows 10 22H2, macOS 14 and 15, Ubuntu 22.04 LTS, and Ubuntu 24.04 LTS. This table applies to the endpoint agent only; it does not describe management-console or database operating-system support."
+    },
+    {
+      "source_id": "NS-DOC-002",
+      "title": "Centralized policy management",
+      "section": "Administration / Policy management",
+      "content": "Administrators can create endpoint policies in the centralized management console and assign them to device groups. A policy change is delivered to connected agents during their next successful check-in. The documentation does not specify a guaranteed maximum policy-delivery time."
+    },
+    {
+      "source_id": "NS-DOC-003",
+      "title": "Offline endpoint behaviour",
+      "section": "Agent operation / Connectivity",
+      "content": "When an endpoint temporarily loses connectivity to the management console, the agent continues to enforce its last successfully received policy. Events collected while offline are queued locally and submitted after connectivity is restored, subject to local storage availability. The documentation does not specify the maximum offline event-retention period."
+    },
+    {
+      "source_id": "NS-DOC-004",
+      "title": "Role-based access",
+      "section": "Administration / Roles",
+      "content": "The management console includes three built-in roles: Administrator, Security Analyst, and Auditor. Custom role creation is not described in this source."
+    }
+  ]
+}
