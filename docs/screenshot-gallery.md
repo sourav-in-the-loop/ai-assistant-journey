@@ -48,6 +48,20 @@ The terminal capture reports a crawl of 162 pages, zero reported errors and 1,87
 
 The RFP pipeline is documented as a file-intake, extraction, normalization, retrieval, assessment and reporting flow. The reviewed development captures include a chat-panel upload acknowledgement for a 90-requirement spreadsheet, processed in batches of 10. That capture is not embedded here because the uploaded filename is visible and should be redacted before public presentation. The acknowledgement demonstrates intake and batch-progress messaging only; it is not evidence that all nine batches completed or that the generated analysis was validated. See [RFP Analysis Engine](rfp-analysis-engine.md) and [RFP Document Analysis Workflow](workflows/04-rfp-document-analysis.md).
 
+## Competitive intelligence and battlecards
+
+### Browser-to-battlecard architecture
+
+![Browser battlecard engine flow](../assets/browser-battlecard-engine-flow.svg)
+
+This diagram documents the intended evidence path: treat competitor-page text as untrusted input, extract claims, retrieve our product evidence, compare like-for-like scope, preserve source provenance, and route the draft for human review.
+
+**Capture availability:** the timestamped screenshots reviewed for this section do not provide a clean, public-safe capture of a completed competitor battlecard. One assistant-response capture contains customer-specific commercial context, while other captures are unrelated product troubleshooting or profile material. They are intentionally not embedded as competitive proof. Use the [synthetic battlecard example](../examples/competitor-battlecard-example.md) to inspect the proposed output structure; it is explicitly fictional and is not a live extension result.
+
+### Four-module workbench prototype
+
+The [Competitive Intelligence & RFP Workbench review](competitive-intelligence-workbench.md) documents the supplied front-end prototype: feature mapping, battlecards, documentation review, and RFP helper. The prototype source was reviewed, but it is not evidence that all four modules are connected to live retrieval or validated product data. No screenshot is presented here as a production-ready workbench.
+
 ## Local backend check
 
 ![Local API health response](../assets/screenshots/Screenshot%202026-07-14%20180434.png)
