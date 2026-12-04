@@ -61,7 +61,13 @@ For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples
 
 ## Architecture snapshot
 
-Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the full hybrid RAG pipeline and five n8n-to-FastAPI workflows, including actual node names, API routes, and validation boundaries.
+Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the hybrid RAG pipeline and the [sanitized n8n technical design](docs/n8n-workflow-technical-design.md), based on the supplied 57-node workflow TDD.
+
+<p align="center">
+  <img src="./assets/n8n-five-subflows.svg" alt="Five logical sub-flows inside the documented 57-node n8n assistant workflow" width="100%"/>
+</p>
+
+The technical design breaks down OneDrive ingestion, Firecrawl website ingestion, chat Q&A, RFP extraction, and feedback capture—including model connections, vector-store behaviour, known security issues, and a remediation backlog.
 
 
 <p align="center">
@@ -118,6 +124,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - [Platform evolution](docs/evolution.md)
 - [Platform research & technology selection](docs/platform-research-and-selection.md)
 - [Workflow blueprints: n8n, FastAPI & hybrid RAG](docs/workflow-blueprints.md)
+- [n8n Technical Design — five sub-flows and 57-node snapshot](docs/n8n-workflow-technical-design.md)
 - [RFP Analysis Engine — Technical Deep Dive](docs/rfp-analysis-engine.md)
 - [Browser Assistant & Battlecards — Engineering Walkthrough](docs/browser-assistant-engineering.md)
 - [Testing, Evaluation & Security Readiness](docs/testing-evaluation-and-security.md)
