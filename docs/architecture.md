@@ -2,6 +2,10 @@
 
 ## High-level design
 
+<p align="center">
+  <img src="../assets/system-overview.svg" alt="System overview connecting knowledge sources, n8n orchestration, FastAPI services, hybrid retrieval, RFP analysis, and browser assistant" width="100%"/>
+</p>
+
 The current project snapshot separates workflow orchestration, API/application logic, retrieval infrastructure, and the browser interface.
 
 ```mermaid
@@ -44,6 +48,14 @@ The change notes report offline diagnostic examples where hybrid retrieval surfa
 - The BM25 index is maintained in-process and can be hydrated from stored vectors during application startup.
 
 The in-memory fallback is not persistent across restarts.
+
+## Technology stack at a glance
+
+<p align="center">
+  <img src="../assets/tech-stack.svg" alt="Technology stack grouped by sources, orchestration, services, retrieval, and generation providers" width="100%"/>
+</p>
+
+The graphic summarizes tools explored or represented across project snapshots; it should not be read as proof that every provider is active in one deployment.
 
 ## Embeddings and language-model providers
 
