@@ -30,6 +30,14 @@ The [live RAG evaluation harness](evaluation/live-rag-eval.py), [placeholder con
 
 The [RFP validation matrix](rfp-validation/validation-matrix.md) defines synthetic PDF, DOCX, and XLSX edge cases, expected behaviour, and an output checklist. The [run checklist](rfp-validation/run-checklist.md) is ready for sanitized real files. The [Excel workbook checker](../scripts/validate_rfp_workbook.py) validates a generated workbook against a configurable sheet/column contract and the expected JSON traceability fixture. It requires openpyxl and does not prove extraction completeness or evidence correctness.
 
+## Browser E2E and security test design
+
+- [Browser E2E plan](browser-e2e/README.md) — mocked Playwright smoke-test contract and manual extension checklist.
+- [Prompt-injection cases](security/prompt-injection-test-cases.json) — eight synthetic adversarial inputs with expected safe outcomes.
+- [Security validation checklist](../docs/security-validation-checklist.md) — identity, upload, RAG, extension, data-protection, and release gates.
+
+The Playwright skeleton requires the actual frontend/extension host and matching accessible UI selectors. It has not been executed against a live UI. The security cases are test inputs, not proof of resistance; run them against a controlled test deployment and record outcomes.
+
 ## Evaluation fixtures
 
 The [synthetic product-knowledge smoke-test dataset](evaluation/synthetic-product-knowledge-smoke-tests.json) contains six cases with expected source IDs, expected answer behaviour, and explicit failure conditions. It tests source retrieval, product-scope boundaries, unsupported precision, and appropriate abstention.
