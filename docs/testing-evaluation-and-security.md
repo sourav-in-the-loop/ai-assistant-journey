@@ -18,6 +18,10 @@ This result applies only to that extracted snapshot and test environment. Do not
 
 The diagram reinforces the readiness boundary: source review and a local test run do not establish pilot validation or production certification.
 
+![RAG evaluation and regression loop](../assets/rag-evaluation-loop.svg)
+
+The evaluation loop is a proposed repeatable test process. It does not represent a benchmark that has already been run or scored.
+
 ## 2. Test layers to distinguish
 
 | Layer | What it validates | Current evidence / next step |
