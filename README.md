@@ -61,6 +61,15 @@ Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkth
 
 For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples/README.md): a fictional product knowledge base, a requirement-by-requirement [RFP assessment](examples/synthetic-rfp-analysis-walkthrough.md), a source-aware competitive battlecard, and [retrieval smoke tests](examples/evaluation/synthetic-product-knowledge-smoke-tests.json).
 
+## Selected implementation screenshots
+
+A curated set of genuine development captures is available in the [Screenshot Gallery](docs/screenshot-gallery.md). It includes workflow-editor views, the browser assistant UI, and historical ingestion-run evidence. Each image is labelled by evidence type so configuration screenshots are not confused with successful execution traces.
+
+<p align="center">
+  <img src="./assets/screenshots/Screenshot%202026-07-10%20155615.png" alt="Floating browser assistant interface" width="48%"/>
+  <img src="./assets/screenshots/Screenshot%202026-07-10%20110326.png" alt="Feedback workflow with positive and review branches" width="48%"/>
+</p>
+
 ## Architecture snapshot
 
 Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the hybrid RAG pipeline and the [sanitized n8n technical design](docs/n8n-workflow-technical-design.md), based on the supplied 57-node workflow TDD.
