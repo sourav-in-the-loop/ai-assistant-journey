@@ -188,7 +188,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - **Workflow-defined:** document ingestion, chat, feedback, documentation freshness, and weekly competitive digest paths are represented in n8n exports.
 - **Browser source present:** extension source folders were included in the reviewed archive; full battlecard behaviour still needs end-to-end validation.
 - **Locally tested:** one reviewed backend archive snapshot passed **16 tests**, with **4 warnings**. This is separate from the portfolio fixture CI run.
-- **Portfolio fixture CI:** GitHub Actions passed **8 synthetic fixture-integrity tests** and executed the deterministic RAG trace successfully ([run details](https://github.com/GTASOUL/ai-assistant-journey/actions/runs/47347018296)). These checks do not call the live model, Pinecone, FastAPI, n8n, or browser extension.
+- **Portfolio fixture CI:** GitHub Actions passed **10 synthetic fixture-integrity tests**, including SVG XML and key local-link checks, and executed the deterministic RAG trace successfully ([latest run details](https://github.com/GTASOUL/ai-assistant-journey/actions/runs/47347239410)). These checks do not call the live model, Pinecone, FastAPI, n8n, or browser extension.
 - **Demo evidence:** source-linked synthetic RAG, requirement-level RFP, and browser page-context walkthroughs are now indexed under [Synthetic Demo Lab](examples/README.md).
 - **Still requiring external validation:** live retrieval/model evaluation, real RFP extraction/report tests, browser end-to-end tests, and deployment/security testing.
 
