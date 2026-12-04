@@ -40,7 +40,7 @@ class RepositoryPresentationTests(unittest.TestCase):
             for markdown_path in root.rglob("*.md"):
                 content = markdown_path.read_text(encoding="utf-8")
                 count += len(re.findall(r"^```mermaid\s*$", content, re.MULTILINE | re.IGNORECASE))
-        self.assertEqual(count, 21, "Update the documented Mermaid inventory when diagrams change")
+        self.assertEqual(count, 22, "Update the documented Mermaid inventory when diagrams change")
 
     def test_key_portfolio_markdown_links_resolve(self):
         markdown_files = [
