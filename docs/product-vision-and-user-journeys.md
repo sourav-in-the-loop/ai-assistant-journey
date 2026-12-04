@@ -2,6 +2,10 @@
 
 > This document explains the problem the project set out to solve, how its scope evolved, who it was designed to help, and how its major capabilities fit together. It deliberately separates the original intention from implementation evidence in the available project snapshot.
 
+<p align="center">
+  <img src="../assets/product-journey-map.svg" alt="Product journey from the original support escalation problem through the knowledge foundation, assistant capabilities, RFP analysis, and competitive intelligence" width="100%"/>
+</p>
+
 ## 1. The problem behind the project
 
 The project began with a practical internal coordination problem.
