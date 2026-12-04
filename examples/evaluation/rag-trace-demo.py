@@ -41,9 +41,10 @@ def main() -> None:
         for source_id, score in fused:
             print(f"  {source_id}: {score:.6f}")
 
-        selected = [source_id for source_id, _ in fused
-                    if source_id in case["expected_evidence_source_ids"]]
-        print("Evidence selected:", ", ".join(selected) or "(none)")
+        top_k = fused[:3]
+        selected = [source_id for source_id, _ in top_k]
+        print("Top-3 retrieved context:", ", ".join(selected) or "(none)")
+        print("Expected supporting source IDs (test oracle):", ", ".join(case["expected_evidence_source_ids"]))
         for source_id in selected:
             source = corpus[source_id]
             print(f"\n[{source_id}] {source['title']} — {source['section']}")
