@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, re, subprocess, tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOTS = [ROOT / "docs", ROOT / "examples"]
 FENCE = re.compile(r"^[ \t]*\x60{3,}mermaid[^\n]*\n([\s\S]*?)^[ \t]*\x60{3,}[ \t]*$", re.MULTILINE | re.IGNORECASE)
 
