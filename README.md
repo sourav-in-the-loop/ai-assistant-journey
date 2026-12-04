@@ -34,6 +34,7 @@ For a focused portfolio review, follow this sequence:
    - [RFP file-format validation matrix](examples/rfp-validation/validation-matrix.md) — PDF/DOCX/XLSX edge cases and Excel output checks.
 6. [Browser page-context walkthrough](examples/browser-page-context-battlecard-walkthrough.md) — the extension trust boundary and battlecard process.
 7. [Engineering challenges](docs/engineering-challenges-and-solutions.md) and [testing/security readiness](docs/testing-evaluation-and-security.md) — what was learned, validated, and left open.
+   - [Browser E2E plan](examples/browser-e2e/README.md) and [security validation checklist](docs/security-validation-checklist.md).
 8. [Five-minute portfolio demo script](docs/portfolio-demo-script.md) — a recruiter-friendly walkthrough with honest evidence boundaries.
 
 The [live RAG evaluation harness](examples/evaluation/live-rag-eval.py) includes configurable endpoint/auth settings, a six-question smoke set, and a JSON result report. Its metric boundaries and setup instructions are documented in [Validation, Testing & Security Readiness](docs/testing-evaluation-and-security.md). The repository CI also parses and renders all fenced Mermaid diagrams using Mermaid CLI.
