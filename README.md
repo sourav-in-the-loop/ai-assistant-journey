@@ -85,6 +85,8 @@ These walkthroughs cover the nodes identified in the supplied TDD; they are not 
 
 I also reviewed selected community workflow templates and mapped useful techniques to this assistant—idempotent vector re-ingestion, metadata-backed citations, session isolation, bounded retries, webhook authentication, deterministic QA gates and human approval. See the [n8n template pattern research](docs/n8n-template-pattern-research.md) for source links, adoption decisions and implementation caveats. These are recommendations until implemented and tested in the actual workflows.
 
+For the concrete next-step plan—proposed n8n node chains, payload contracts, Code-node examples, retry rules, security boundaries, citation validation, RFP QA gates, and a test matrix—see the [Technical Upgrade Blueprint](docs/technical-upgrade-blueprint.md). It is a proposed implementation plan, not a claim that these changes are already live.
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
