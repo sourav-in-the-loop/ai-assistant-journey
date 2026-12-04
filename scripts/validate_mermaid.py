@@ -30,12 +30,14 @@ def main():
     failures = []
     with tempfile.TemporaryDirectory(prefix="mermaid-check-") as tmp:
         temp = Path(tmp)
+        puppeteer_config = temp / "puppeteer-config.json"
+        puppeteer_config.write_text('{"args":["--no-sandbox"]}\\n', encoding="utf-8")
         for number, (source, index, diagram) in enumerate(diagrams, 1):
             input_path = temp / f"diagram-{number}.mmd"
             output_path = temp / f"diagram-{number}.svg"
             input_path.write_text(diagram, encoding="utf-8")
             result = subprocess.run(
-                [args.mmdc, "-i", str(input_path), "-o", str(output_path), "-q"],
+                [args.mmdc, "-i", str(input_path), "-o", str(output_path), "-q", "-p", str(puppeteer_config)],
                 capture_output=True, text=True
             )
             label = f"{source.relative_to(ROOT) if source.is_relative_to(ROOT) else source}#{index}"
