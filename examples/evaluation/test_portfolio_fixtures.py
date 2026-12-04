@@ -40,6 +40,7 @@ class RepositoryPresentationTests(unittest.TestCase):
             ROOT / "examples" / "rag-end-to-end-walkthrough.md",
             ROOT / "examples" / "rfp-traceability-report.md",
             ROOT / "examples" / "browser-page-context-battlecard-walkthrough.md",
+            ROOT / "docs" / "portfolio-demo-script.md",
         ]
         for markdown_path in markdown_files:
             content = markdown_path.read_text(encoding="utf-8")
