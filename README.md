@@ -64,6 +64,7 @@ GitHub README previews support animated GIFs. For longer video demonstrations, t
 - [Backend deep dive (52-file RAR review)](docs/backend-deep-dive.md)
 - [PDF ingestion and background processing patterns](docs/pdf-ingestion-patterns.md)
 - [n8n workflow deep dive](docs/n8n-workflow-deep-dive.md)
+- [Modular n8n workflows: maintainability and orchestration](docs/modular-n8n-workflows.md)
 
 The initial overview, evolution, architecture, and lessons-learned pages are now available. More evidence and sanitized demos will be added incrementally.
 
