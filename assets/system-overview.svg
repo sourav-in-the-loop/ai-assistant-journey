@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="850" viewBox="0 0 1500 850" role="img" aria-labelledby="title desc">
+<title id="title">AI assistant system overview</title><desc id="desc">High-level architecture connecting documentation sources, ingestion orchestration, FastAPI services, retrieval, LLM response, browser extension, RFP analysis, and feedback.</desc>
+<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d2035"/><stop offset="1" stop-color="#162e4a"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="#62dccc"/></marker></defs>
+<rect width="1500" height="850" rx="26" fill="#081426"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="70" y="78" fill="#7ee9dc" font-size="18" font-weight="700" letter-spacing="4">SYSTEM OVERVIEW</text><text x="70" y="125" fill="#f2f7ff" font-size="38" font-weight="700">From knowledge sources to grounded answers</text>
+<g fill="url(#panel)" stroke="#355c7e" stroke-width="2">
+<rect x="65" y="220" width="260" height="150" rx="18"/><rect x="65" y="500" width="260" height="150" rx="18"/>
+<rect x="440" y="315" width="260" height="210" rx="18"/><rect x="825" y="220" width="270" height="150" rx="18"/><rect x="825" y="500" width="270" height="150" rx="18"/>
+<rect x="1200" y="315" width="235" height="210" rx="18"/>
+</g>
+<g fill="#f2f7ff" font-size="23" font-weight="700">
+<text x="195" y="265" text-anchor="middle">Knowledge Sources</text><text x="195" y="545" text-anchor="middle">RFP Inputs</text>
+<text x="570" y="365" text-anchor="middle">n8n Orchestration</text><text x="960" y="265" text-anchor="middle">FastAPI Services</text><text x="960" y="545" text-anchor="middle">RFP Analysis</text><text x="1317" y="365" text-anchor="middle">Assistant UI</text>
+</g>
+<g fill="#abc3d9" font-size="16" text-anchor="middle">
+<text x="195" y="300">Markdown • Website docs</text><text x="195" y="328">Cloud storage</text><text x="195" y="580">PDF • DOCX • XLSX</text><text x="195" y="608">Requirement extraction</text>
+<text x="570" y="405">Scheduled ingestion</text><text x="570" y="433">Freshness • Feedback</text><text x="570" y="461">Competitive digest</text>
+<text x="960" y="300">Ingestion • Crawl • Chat</text><text x="960" y="328">Feedback endpoints</text><text x="960" y="580">Present / Partial</text><text x="960" y="608">Absent / Unclear</text>
+<text x="1317" y="405">Browser extension</text><text x="1317" y="433">Contextual Q&A</text><text x="1317" y="461">RFP assistance</text>
+</g>
+<g stroke="#62dccc" stroke-width="3" fill="none" marker-end="url(#arrow)">
+<path d="M325 295H435"/><path d="M325 575H400V475H435"/><path d="M700 365H820"/><path d="M700 470H780V575H820"/><path d="M1095 295H1195"/><path d="M1095 575H1150V485H1195"/>
+</g>
+<rect x="825" y="700" width="610" height="85" rx="16" fill="#102b42" stroke="#355c7e" stroke-width="2"/>
+<text x="1130" y="735" fill="#7ee9dc" font-size="18" font-weight="700" text-anchor="middle">RETRIEVAL & GENERATION LAYER</text>
+<text x="1130" y="765" fill="#abc3d9" font-size="15" text-anchor="middle">Vector search + BM25 + RRF → evidence-grounded LLM response</text>
+<path d="M960 650V695" stroke="#62dccc" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="70" y="790" fill="#6f8da9" font-size="14">Conceptual architecture • Component status and runtime availability are documented separately.</text>
+</g></svg>
