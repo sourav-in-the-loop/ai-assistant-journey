@@ -26,6 +26,10 @@ Start with the [end-to-end RAG trace](rag-end-to-end-walkthrough.md) to follow a
 
 The [live RAG evaluation harness](evaluation/live-rag-eval.py), [placeholder config](evaluation/live-rag-eval.config.json), and [six-case smoke set](evaluation/live-rag-eval-cases.json) are ready to point at a sanitized test endpoint. Follow the setup and metric caveats in [the validation chapter](../docs/testing-evaluation-and-security.md). No live endpoint result is claimed until the user runs it against their actual environment.
 
+## RFP file-format validation
+
+The [RFP validation matrix](rfp-validation/validation-matrix.md) defines synthetic PDF, DOCX, and XLSX edge cases, expected behaviour, and an output checklist. The [run checklist](rfp-validation/run-checklist.md) is ready for sanitized real files. The [Excel workbook checker](../scripts/validate_rfp_workbook.py) validates a generated workbook against a configurable sheet/column contract and the expected JSON traceability fixture. It requires openpyxl and does not prove extraction completeness or evidence correctness.
+
 ## Evaluation fixtures
 
 The [synthetic product-knowledge smoke-test dataset](evaluation/synthetic-product-knowledge-smoke-tests.json) contains six cases with expected source IDs, expected answer behaviour, and explicit failure conditions. It tests source retrieval, product-scope boundaries, unsupported precision, and appropriate abstention.
