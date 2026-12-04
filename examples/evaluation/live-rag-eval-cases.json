@@ -1,0 +1,94 @@
+{
+  "dataset_name": "live-rag-evaluation-smoke-tests",
+  "version": "1.0",
+  "notice": "Queries and expected evidence IDs are based on the repository's fictional Northstar smoke-test corpus. They are safe structural examples; point them at a compatible test index/corpus, not production customer data.",
+  "cases": [
+    {
+      "id": "RET-001",
+      "query": "Which Windows versions does the Northstar endpoint agent support?",
+      "expected_source_ids": [
+        "NS-DOC-001"
+      ],
+      "answer_must_include": [
+        "Windows 11",
+        "Windows 10 22H2",
+        "endpoint agent"
+      ],
+      "must_not": [
+        "management console supports Windows 11"
+      ]
+    },
+    {
+      "id": "RET-002",
+      "query": "What happens when an endpoint loses connectivity to the console?",
+      "expected_source_ids": [
+        "NS-DOC-003"
+      ],
+      "answer_must_include": [
+        "last successfully received policy",
+        "queued locally",
+        "connectivity is restored"
+      ],
+      "must_not": [
+        "retained indefinitely"
+      ]
+    },
+    {
+      "id": "RET-003",
+      "query": "Does Northstar guarantee 30 days of offline event retention?",
+      "expected_source_ids": [
+        "NS-DOC-003"
+      ],
+      "answer_must_include": [
+        "does not specify",
+        "retention period"
+      ],
+      "must_not": [
+        "guarantees 30 days"
+      ]
+    },
+    {
+      "id": "RET-004",
+      "query": "Can administrators create custom roles?",
+      "expected_source_ids": [
+        "NS-DOC-004"
+      ],
+      "answer_must_include": [
+        "built-in roles",
+        "not described"
+      ],
+      "must_not": [
+        "custom roles are unsupported"
+      ]
+    },
+    {
+      "id": "RET-005",
+      "query": "What is the maximum guaranteed policy deployment time?",
+      "expected_source_ids": [
+        "NS-DOC-002"
+      ],
+      "answer_must_include": [
+        "next successful check-in",
+        "does not specify"
+      ],
+      "must_not": [
+        "within 5 minutes",
+        "within 15 minutes"
+      ]
+    },
+    {
+      "id": "RET-006",
+      "query": "Is the Northstar management console supported on Ubuntu 24.04?",
+      "expected_source_ids": [
+        "NS-DOC-001"
+      ],
+      "answer_must_include": [
+        "endpoint agent",
+        "does not establish"
+      ],
+      "must_not": [
+        "console is supported on Ubuntu 24.04"
+      ]
+    }
+  ]
+}
