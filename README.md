@@ -39,6 +39,8 @@ The goal grew into an internal assistant that helps teams **find, compare, verif
 
 A separate competitive-intelligence workflow also explores recurring competitor updates and weekly digests.
 
+The supplied four-tab workbench prototype also explores **Feature Mapping, Battlecards, Documentation Review, and an RFP Helper**. See the [Competitive Intelligence & RFP Workbench review](docs/competitive-intelligence-workbench.md) for its UX, proposed data model, integration architecture, front-end security review, and implementation boundaries. The supplied static claims are treated as unverified until source-checked.
+
 ## How the browser battlecard is intended to work
 
 <p align="center">
