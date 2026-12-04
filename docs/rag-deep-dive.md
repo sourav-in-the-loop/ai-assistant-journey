@@ -29,6 +29,12 @@ User query -> Optional rewrite -> Dense retrieval + Sparse retrieval
 
 The offline path prepares searchable knowledge. The online path retrieves a small, relevant subset for each question.
 
+## Workflow map
+
+![Hybrid RAG ingestion and online answering workflow](../assets/hybrid-rag-workflow.svg)
+
+The diagram summarizes the offline indexing path and online dense + sparse retrieval path described in this chapter.
+
 ## 3. Ingestion
 
 ### 3.1 Parsing
