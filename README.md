@@ -123,6 +123,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - [Testing, Evaluation & Security Readiness](docs/testing-evaluation-and-security.md)
 - [Architecture](docs/architecture.md)
 - [Engineering challenges & solutions](docs/engineering-challenges-and-solutions.md)
+- [Case study: embedding and vector-index compatibility](docs/engineering-case-study-embedding-compatibility.md)
 - [Results, impact & learnings](docs/results-impact-and-learnings.md)
 - [RAG engineering deep dive](docs/rag-deep-dive.md)
 - [Backend deep dive](docs/backend-deep-dive.md)
