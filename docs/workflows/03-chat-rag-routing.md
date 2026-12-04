@@ -22,6 +22,12 @@ flowchart TD
     J --> K["Webhook / Chat response"]
 ```
 
+## Workflow editor capture
+
+![n8n chat workflow editor](../../assets/screenshots/Screenshot%202026-07-10%20155520.png)
+
+This editor screenshot provides a visual reference for the captured chat orchestration layout. It shows the greeting branch, intent preparation, agent/model connections, retrieval and response handling. It is a configuration view, not an execution trace; the routing and session-isolation caveats below still apply.
+
 ## Entry points
 
 | Entry point | Role |
