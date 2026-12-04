@@ -43,6 +43,12 @@ flowchart TD
 
 The exact wiring of embedding and vector-store nodes is represented conceptually above; consult the sanitized technical design for the source snapshot's integration notes.
 
+## Historical execution evidence
+
+![Supplementary Markdown ingestion terminal output](../../assets/screenshots/Screenshot%202026-07-11%20114153.png)
+
+This local terminal capture reports 528 section-chunks loaded, 554 supplementary chunks ingested and 178 tables preserved in that particular run. Treat these as historical run output—not a benchmark, a guarantee of current index contents, or proof that every table was semantically preserved correctly.
+
 ## Chunking configuration recorded in the TDD
 
 | Parameter | Value |
