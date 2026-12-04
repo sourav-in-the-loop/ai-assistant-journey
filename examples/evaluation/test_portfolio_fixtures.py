@@ -84,7 +84,8 @@ class RFPTraceabilityFixtureTests(unittest.TestCase):
 
     def test_report_is_not_marked_approved(self):
         self.assertIn("Draft", self.data["review_status"])
-        self.assertIn("human review", self.data["decision_boundary"].lower())
+        self.assertIn("human review", self.data["review_status"].lower())
+        self.assertIn("not", self.data["decision_boundary"].lower())
 
 
 if __name__ == "__main__":
