@@ -58,6 +58,8 @@ The extension should not collect passwords, form values, private messages, or un
 
 ## 3. Experience B — competitor page to battlecard
 
+**Portfolio evidence boundary:** the public screenshot gallery shows the battlecard architecture and links to a fictional example, not a captured successful battlecard run. The closest historical assistant-response image includes customer-specific commercial context and is intentionally excluded. See the [screenshot gallery](screenshot-gallery.md) for the evidence selection notes.
+
 ### Why this matters
 
 Sales and Presales teams often need to understand how a competitor describes its capabilities and how those capabilities map to the organization's own product.
