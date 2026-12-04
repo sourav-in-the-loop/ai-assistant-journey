@@ -59,6 +59,9 @@ Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkth
 
 ## Architecture snapshot
 
+Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the full hybrid RAG pipeline and five n8n-to-FastAPI workflows, including actual node names, API routes, and validation boundaries.
+
+
 <p align="center">
   <img src="assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
 </p>
@@ -112,6 +115,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 
 - [Platform evolution](docs/evolution.md)
 - [Platform research & technology selection](docs/platform-research-and-selection.md)
+- [Workflow blueprints: n8n, FastAPI & hybrid RAG](docs/workflow-blueprints.md)
 - [Architecture](docs/architecture.md)
 - [Engineering challenges & solutions](docs/engineering-challenges-and-solutions.md)
 - [Results, impact & learnings](docs/results-impact-and-learnings.md)
