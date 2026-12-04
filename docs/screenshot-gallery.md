@@ -40,6 +40,14 @@ The terminal capture reports one local run's section/chunk counts and table-pres
 
 The terminal capture reports a crawl of 162 pages, zero reported errors and 1,876 ingested chunks in that run. It does not establish that all pages were relevant, deduplicated or correctly indexed.
 
+## RFP analysis
+
+### Requirement-batch processing architecture
+
+![RFP analysis pipeline diagram](../assets/rfp-analysis-engine-flow.svg)
+
+The RFP pipeline is documented as a file-intake, extraction, normalization, retrieval, assessment and reporting flow. The reviewed development captures include a chat-panel upload acknowledgement for a 90-requirement spreadsheet, processed in batches of 10. That capture is not embedded here because the uploaded filename is visible and should be redacted before public presentation. The acknowledgement demonstrates intake and batch-progress messaging only; it is not evidence that all nine batches completed or that the generated analysis was validated. See [RFP Analysis Engine](rfp-analysis-engine.md) and [RFP Document Analysis Workflow](workflows/04-rfp-document-analysis.md).
+
 ## Local backend check
 
 ![Local API health response](../assets/screenshots/Screenshot%202026-07-14%20180434.png)
