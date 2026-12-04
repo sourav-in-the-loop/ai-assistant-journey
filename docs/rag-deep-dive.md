@@ -33,7 +33,19 @@ The offline path prepares searchable knowledge. The online path retrieves a smal
 
 ![Hybrid RAG ingestion and online answering workflow](../assets/hybrid-rag-workflow.svg)
 
-The diagram summarizes the offline indexing path and online dense + sparse retrieval path described in this chapter.
+
+
+![Structure-aware chunking and metadata pipeline](../assets/chunking-metadata-pipeline.svg)
+
+The chunking view shows the recommended boundary between parsing, structure-aware splitting, metadata enrichment, and validation. Preserve source identity and section context before generating embeddings.
+
+![Pinecone vector indexing lifecycle](../assets/pinecone-index-lifecycle.svg)
+
+The indexing lifecycle highlights stable IDs, embedding-model compatibility, metadata-aware queries, and controlled re-indexing. Versioned activation and stale-record retirement are upgrade recommendations, not claims about the current index configuration.
+
+![Hybrid retrieval with Reciprocal Rank Fusion](../assets/hybrid-retrieval-rrf.svg)
+
+The retrieval view separates semantic vector search from lexical BM25 matching and combines their rankings with RRF before evidence is passed to generation.
 
 ## 3. Ingestion
 
