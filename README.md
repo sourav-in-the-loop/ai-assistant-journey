@@ -61,7 +61,7 @@ GitHub README previews support animated GIFs. For longer video demonstrations, t
 - [Architecture](docs/architecture.md)
 - [Lessons learned](docs/lessons-learned.md)
 
-Some documentation pages are being assembled and validated. They will be added incrementally.
+The initial overview, evolution, architecture, and lessons-learned pages are now available. More evidence and sanitized demos will be added incrementally.
 
 ## Important note
 
