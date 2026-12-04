@@ -81,6 +81,10 @@ The five logical sub-flows are now documented individually, with Mermaid diagram
 
 These walkthroughs cover the nodes identified in the supplied TDD; they are not represented as an exhaustive 57-node inventory.
 
+### Reusable n8n engineering patterns
+
+I also reviewed selected community workflow templates and mapped useful techniques to this assistant—idempotent vector re-ingestion, metadata-backed citations, session isolation, bounded retries, webhook authentication, deterministic QA gates and human approval. See the [n8n template pattern research](docs/n8n-template-pattern-research.md) for source links, adoption decisions and implementation caveats. These are recommendations until implemented and tested in the actual workflows.
+
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
