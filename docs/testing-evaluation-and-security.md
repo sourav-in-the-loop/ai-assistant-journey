@@ -12,6 +12,12 @@ A local test run was performed against one reviewed project archive snapshot:
 
 This result applies only to that extracted snapshot and test environment. Do not merge it with historical test counts from other archives or present it as a CI pipeline result.
 
+<p align="center">
+  <img src="../assets/evidence-ladder.svg" alt="Evidence ladder showing concept, design, source review, local testing, pilot validation, and production certification as distinct readiness stages" width="100%"/>
+</p>
+
+The diagram reinforces the readiness boundary: source review and a local test run do not establish pilot validation or production certification.
+
 ## 2. Test layers to distinguish
 
 | Layer | What it validates | Current evidence / next step |
