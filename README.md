@@ -1,6 +1,6 @@
 <!-- Hero banner -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/hero-banner.svg" alt="AI Assistant Journey — Engineering Portfolio" width="100%" />
+  ![AI Assistant Journey — Engineering Portfolio](./assets/hero-banner.svg)
 </p>
 
 <p align="center">
