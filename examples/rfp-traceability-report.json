@@ -1,0 +1,152 @@
+{
+  "report_id": "SYN-RFP-REPORT-001",
+  "notice": "Fictional portfolio example. All buyer, product, requirements, and evidence are synthetic. This is not a real customer report or API response.",
+  "buyer": "Cedar Valley Finance",
+  "product": "Northstar Endpoint Suite 4.2",
+  "review_status": "Draft — human review required",
+  "summary": {
+    "requirements_total": 5,
+    "present": 2,
+    "partial": 0,
+    "absent": 0,
+    "unclear": 3,
+    "mandatory_open_gaps": 2,
+    "preferred_open_gaps": 1
+  },
+  "verdict_definitions": {
+    "Present": "Reviewed evidence directly supports the requirement as written.",
+    "Partial": "Evidence supports only part of the requirement or leaves a material condition unmet.",
+    "Absent": "Reviewed evidence affirmatively establishes that the capability is not supported.",
+    "Unclear": "Available evidence is insufficient, ambiguous, or does not establish the requested condition."
+  },
+  "requirements": [
+    {
+      "requirement_id": "R-01",
+      "priority": "Mandatory",
+      "original_requirement": "The endpoint agent must support Windows 11 and Windows 10 22H2.",
+      "normalized_requirement": "Confirm endpoint-agent support for Windows 11 and Windows 10 22H2.",
+      "verdict": "Present",
+      "confidence": "High",
+      "confidence_basis": "The source explicitly lists both requested operating-system versions and identifies the scope as the endpoint agent.",
+      "evidence": [
+        {
+          "source_id": "NS-DOC-001",
+          "title": "Supported operating systems",
+          "section": "Deployment / Supported platforms",
+          "excerpt": "The management agent supports Windows 11 and Windows 10 22H2.",
+          "relationship": "Direct support"
+        }
+      ],
+      "gap": null,
+      "reviewer_action": "Confirm the buyer's requirement refers to the endpoint agent rather than the management console.",
+      "review_status": "Pending reviewer validation"
+    },
+    {
+      "requirement_id": "R-02",
+      "priority": "Mandatory",
+      "original_requirement": "The agent must continue enforcing its last policy when disconnected from the management console.",
+      "normalized_requirement": "Confirm that the endpoint agent continues enforcing its last successfully received policy during temporary loss of connectivity to the management console.",
+      "verdict": "Present",
+      "confidence": "High",
+      "confidence_basis": "The source directly describes the required offline policy behaviour.",
+      "evidence": [
+        {
+          "source_id": "NS-DOC-003",
+          "title": "Offline endpoint behaviour",
+          "section": "Agent operation / Connectivity",
+          "excerpt": "The agent continues to enforce its last successfully received policy.",
+          "relationship": "Direct support"
+        }
+      ],
+      "gap": null,
+      "reviewer_action": "Confirm whether the RFP expects any additional offline operating conditions or duration guarantees.",
+      "review_status": "Pending reviewer validation"
+    },
+    {
+      "requirement_id": "R-03",
+      "priority": "Mandatory",
+      "original_requirement": "The product must guarantee at least 30 days of offline event retention.",
+      "normalized_requirement": "Verify a documented minimum offline event-retention period of 30 days.",
+      "verdict": "Unclear",
+      "confidence": "High",
+      "confidence_basis": "The source confirms local queuing but explicitly does not specify the maximum retention period. Confidence describes the evidence gap, not the probability of capability.",
+      "evidence": [
+        {
+          "source_id": "NS-DOC-003",
+          "title": "Offline endpoint behaviour",
+          "section": "Agent operation / Connectivity",
+          "excerpt": "Events collected while offline are queued locally and submitted after connectivity is restored, subject to local storage availability. The documentation does not specify the maximum offline event-retention period.",
+          "relationship": "Related behaviour; requested duration not established"
+        }
+      ],
+      "gap": "No documented 30-day minimum or maximum retention duration is available in the reviewed source.",
+      "reviewer_action": "Obtain an approved retention specification or Product Manager confirmation. Do not promise 30 days based on this evidence.",
+      "review_status": "Open — mandatory clarification"
+    },
+    {
+      "requirement_id": "R-04",
+      "priority": "Preferred",
+      "original_requirement": "The management console must support custom administrator roles.",
+      "normalized_requirement": "Verify whether administrators can create custom roles in the management console.",
+      "verdict": "Unclear",
+      "confidence": "Medium",
+      "confidence_basis": "The source lists built-in roles but does not establish whether custom roles are supported or unsupported.",
+      "evidence": [
+        {
+          "source_id": "NS-DOC-004",
+          "title": "Role-based access",
+          "section": "Administration / Roles",
+          "excerpt": "The management console includes three built-in roles: Administrator, Security Analyst, and Auditor. Custom role creation is not described in this source.",
+          "relationship": "Related evidence; custom-role capability unresolved"
+        }
+      ],
+      "gap": "No affirmative statement about custom role creation is present in the reviewed source.",
+      "reviewer_action": "Ask Product Management for a version-specific confirmation and approved evidence.",
+      "review_status": "Open — preferred clarification"
+    },
+    {
+      "requirement_id": "R-05",
+      "priority": "Mandatory",
+      "original_requirement": "The vendor must provide a documented maximum policy deployment time.",
+      "normalized_requirement": "Verify a guaranteed maximum elapsed time from policy change to endpoint-agent receipt.",
+      "verdict": "Unclear",
+      "confidence": "High",
+      "confidence_basis": "The source describes delivery on the next successful check-in but does not specify a maximum guaranteed time.",
+      "evidence": [
+        {
+          "source_id": "NS-DOC-002",
+          "title": "Centralized policy management",
+          "section": "Administration / Policy management",
+          "excerpt": "A policy change is delivered to connected agents during their next successful check-in. The documentation does not specify a guaranteed maximum policy-delivery time.",
+          "relationship": "Delivery mechanism documented; requested time guarantee not established"
+        }
+      ],
+      "gap": "No maximum policy-delivery SLA is documented in the reviewed source.",
+      "reviewer_action": "Request an approved SLA or formally qualify the response. Do not invent a numeric duration.",
+      "review_status": "Open — mandatory clarification"
+    }
+  ],
+  "decision_boundary": "This report is a first-pass evidence assessment. It is not a bid/no-bid recommendation, legal interpretation, contractual commitment, or approved customer response.",
+  "source_register": [
+    {
+      "source_id": "NS-DOC-001",
+      "title": "Supported operating systems",
+      "section": "Deployment / Supported platforms"
+    },
+    {
+      "source_id": "NS-DOC-002",
+      "title": "Centralized policy management",
+      "section": "Administration / Policy management"
+    },
+    {
+      "source_id": "NS-DOC-003",
+      "title": "Offline endpoint behaviour",
+      "section": "Agent operation / Connectivity"
+    },
+    {
+      "source_id": "NS-DOC-004",
+      "title": "Role-based access",
+      "section": "Administration / Roles"
+    }
+  ]
+}
