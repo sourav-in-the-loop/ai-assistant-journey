@@ -18,6 +18,11 @@ The assistant is intended to reduce the manual information-gathering and coordin
 
 ## Four connected capability areas
 
+<p align="center">
+  <img src="../assets/capabilities-grid.svg" alt="Four connected capabilities: product knowledge assistant, RFP analysis, browser assistant, and competitive battlecards, with evidence-based status labels" width="100%"/>
+</p>
+
+
 1. **Product Knowledge Assistant:** answer internal questions using retrieved product documentation and source references.
 2. **RFP Analysis:** parse customer documents, identify individual requirements, and assess evidence as Present, Partial, Absent, or Unclear.
 3. **Browser Assistant:** provide a floating, draggable interface that can use relevant context from the current webpage.
