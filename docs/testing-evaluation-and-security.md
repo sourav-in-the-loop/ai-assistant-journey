@@ -117,7 +117,30 @@ Create expert-labeled examples for simple single-clause requirements, compound r
 
 Measure extraction precision/recall, verdict macro-F1, evidence precision, unsupported-claim rate, reviewer acceptance, and processing failure rate. Report results separately by file type and complexity.
 
-## 8. Security review
+## 8. RFP file-format and workbook validation assets
+
+A repeatable test design is now checked in:
+
+- `examples/rfp-validation/validation-matrix.md` — 18 synthetic test cases covering text/scanned PDFs, DOCX structure, XLSX sheets, and cross-format edge cases such as negation, thresholds, duplicate clauses, and compound requirements.
+- `examples/rfp-validation/run-checklist.md` — a run record and review checklist for sanitized files.
+- `scripts/validate_rfp_workbook.py` — a configurable Excel output checker.
+- `examples/rfp-validation/excel-check.config.json` — expected worksheet and column mapping.
+
+Run the checker after installing openpyxl:
+
+```bash
+python -m pip install openpyxl
+python scripts/validate_rfp_workbook.py path/to/generated-report.xlsx \
+  --expected examples/rfp-traceability-report.json \
+  --config examples/rfp-validation/excel-check.config.json \
+  --output artifacts/rfp-workbook-validation.json
+```
+
+The default config expects a `Requirements` worksheet and columns for Requirement ID, Priority, Verdict, Evidence / Source, and Reviewer Action. Adapt the config to the actual generated workbook. The included expected report is fictional; it must not be used as a gold label for a different product or customer RFP.
+
+The checker validates sheet/column presence, duplicate/missing/unexpected requirement IDs, verdict vocabulary and fixture agreement, evidence presence, and reviewer actions. Passing is a structural/fixture check only—not proof of parser recall, extraction completeness, evidence truth, or correct RFP decisions. No real PDF, DOCX, XLSX, or generated workbook has been run in this repository task.
+
+## 9. Security review
 
 ### Secrets and configuration
 - Keep provider keys, API keys, OAuth tokens, webhook URLs, and database credentials out of Git.
@@ -148,7 +171,7 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - Use persistent storage deliberately; local container files may be lost when containers are replaced.
 - Restrict access to internal-only sources and audit sensitive report downloads.
 
-## 9. Deployment-readiness checklist
+## 10. Deployment-readiness checklist
 
 - [ ] Pin and scan dependencies.
 - [ ] Use a non-root container user.
@@ -164,6 +187,6 @@ Measure extraction precision/recall, verdict macro-F1, evidence precision, unsup
 - [ ] Run browser extension security and end-to-end tests.
 - [ ] Conduct an authorized security review before production use.
 
-## 10. Current readiness statement
+## 11. Current readiness statement
 
 The reviewed snapshot demonstrates a meaningful prototype implementation and a local passing test suite. It does **not** establish production readiness. The most important remaining work is a reproducible benchmark, workflow/API contract tests, browser end-to-end validation, and security hardening.
