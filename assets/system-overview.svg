@@ -17,13 +17,13 @@
 <text x="195" y="300">Markdown • Website docs</text><text x="195" y="328">Cloud storage</text><text x="195" y="580">PDF • DOCX • XLSX</text><text x="195" y="608">Requirement extraction</text>
 <text x="570" y="405">Scheduled ingestion</text><text x="570" y="433">Freshness • Feedback</text><text x="570" y="461">Competitive digest</text>
 <text x="960" y="300">Ingestion • Crawl • Chat</text><text x="960" y="328">Feedback endpoints</text><text x="960" y="580">Present / Partial</text><text x="960" y="608">Absent / Unclear</text>
-<text x="1317" y="405">Browser extension</text><text x="1317" y="433">Contextual Q&A</text><text x="1317" y="461">RFP assistance</text>
+<text x="1317" y="405">Browser extension</text><text x="1317" y="433">Contextual Q&amp;A</text><text x="1317" y="461">RFP assistance</text>
 </g>
 <g stroke="#62dccc" stroke-width="3" fill="none">
 <path d="M325 295H435M425 288L435 295L425 302"/><path d="M325 575H400V475H435M425 468L435 475L425 482"/><path d="M700 365H820M810 358L820 365L810 372"/><path d="M700 470H780V575H820M810 568L820 575L810 582"/><path d="M1095 295H1195M1185 288L1195 295L1185 302"/><path d="M1095 575H1150V485H1195M1185 478L1195 485L1185 492"/>
 </g>
 <rect x="825" y="700" width="610" height="85" rx="16" fill="#102b42" stroke="#355c7e" stroke-width="2"/>
-<text x="1130" y="735" fill="#7ee9dc" font-size="18" font-weight="700" text-anchor="middle">RETRIEVAL & GENERATION LAYER</text>
+<text x="1130" y="735" fill="#7ee9dc" font-size="18" font-weight="700" text-anchor="middle">RETRIEVAL &amp; GENERATION LAYER</text>
 <text x="1130" y="765" fill="#abc3d9" font-size="15" text-anchor="middle">Vector search + BM25 + RRF → evidence-grounded LLM response</text>
 <path d="M960 650V695" stroke="#62dccc" stroke-width="3"/>
 <text x="70" y="790" fill="#6f8da9" font-size="14">Conceptual architecture • Component status and runtime availability are documented separately.</text>
