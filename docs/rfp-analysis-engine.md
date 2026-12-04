@@ -4,6 +4,10 @@
 
 ![Animated RFP analysis workflow](../assets/rfp-analysis-engine-flow.svg)
 
+![RFP requirement-to-evidence traceability](../assets/rfp-evidence-traceability.svg)
+
+The traceability view highlights the evidence chain reviewers should be able to follow: original requirement, normalized clause, retrieved source, verdict, and approval state.
+
 ## 1. The problem being solved
 
 A security RFP can contain dozens or hundreds of requirements, often written as long compound statements. A reviewer must identify each requirement, find matching product evidence, decide whether the evidence fully addresses it, explain gaps, and prepare a response matrix.
