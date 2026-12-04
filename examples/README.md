@@ -13,6 +13,10 @@ This directory contains fictional, self-contained examples for exploring the ass
 | [Requirement-level RFP walkthrough](synthetic-rfp-analysis-walkthrough.md) | A complete fictional assessment across five requirements, including confidence interpretation and approval boundaries |
 | [Competitor battlecard](competitor-battlecard-example.md) | Page-claim extraction, comparable product evidence, and careful caveats |
 
+## End-to-end RAG trace
+
+Start with the [end-to-end RAG trace](rag-end-to-end-walkthrough.md) to follow a question through source metadata, candidate retrieval rankings, Reciprocal Rank Fusion, evidence selection, answer grounding, and an insufficient-evidence case. The accompanying [JSON fixture](evaluation/rag-trace-demo.json) and [Python trace runner](evaluation/rag-trace-demo.py) are deterministic and runnable with the Python standard library. Their candidate rankings are authored fixtures, not live Pinecone/BM25 outputs or measured model results.
+
 ## Evaluation fixtures
 
 The [synthetic product-knowledge smoke-test dataset](evaluation/synthetic-product-knowledge-smoke-tests.json) contains six cases with expected source IDs, expected answer behaviour, and explicit failure conditions. It tests source retrieval, product-scope boundaries, unsupported precision, and appropriate abstention.
