@@ -6,6 +6,9 @@ on:
       - "examples/**"
       - "docs/**"
       - "scripts/validate_mermaid.py"
+      - "scripts/validate_rfp_workbook.py"
+      - "tests/e2e/**"
+      - "playwright.config.ts"
       - ".github/workflows/portfolio-fixtures.yml"
   pull_request:
     paths:
