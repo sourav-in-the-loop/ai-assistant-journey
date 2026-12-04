@@ -22,6 +22,12 @@ flowchart TD
     J --> K["Send Email Notification"]
 ```
 
+## Workflow editor capture
+
+![n8n feedback workflow](../../assets/screenshots/Screenshot%202026-07-10%20110326.png)
+
+The screenshot shows the positive-feedback branch writing to a sheet and the vector store, while the negative-feedback branch creates a review-queue entry and sends a notification. It documents the workflow shape; it does not establish that the feedback-promotion design is safe. The shared-index risk and recommended human-approval boundary are covered below.
+
 ## Payload described in the source TDD
 
 | Field | Purpose |
