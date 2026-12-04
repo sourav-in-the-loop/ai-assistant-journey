@@ -33,6 +33,7 @@ For a focused portfolio review, follow this sequence:
 5. [RFP traceability report](examples/rfp-traceability-report.md) — requirement-level evidence, verdicts, and review actions.
 6. [Browser page-context walkthrough](examples/browser-page-context-battlecard-walkthrough.md) — the extension trust boundary and battlecard process.
 7. [Engineering challenges](docs/engineering-challenges-and-solutions.md) and [testing/security readiness](docs/testing-evaluation-and-security.md) — what was learned, validated, and left open.
+8. [Five-minute portfolio demo script](docs/portfolio-demo-script.md) — a recruiter-friendly walkthrough with honest evidence boundaries.
 
 ## Product journey
 
@@ -155,6 +156,7 @@ See [Platform Evolution](docs/evolution.md) for the detailed progression and [Pr
 - [Product vision and user journeys](docs/product-vision-and-user-journeys.md)
 - [Browser assistant and competitive battlecards](docs/browser-assistant-and-battlecards.md)
 - [Product demonstration & feature walkthrough](docs/demo-and-feature-walkthrough.md)
+- [Five-minute portfolio demo script](docs/portfolio-demo-script.md)
 - [Project overview](docs/overview.md)
 
 </details>
