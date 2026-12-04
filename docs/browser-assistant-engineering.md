@@ -22,7 +22,11 @@ Two distinct modes are useful:
 6. The response returns with source metadata and uncertainty.
 7. The extension renders the answer and offers feedback.
 
-The backend walkthrough identifies extension adapter routes such as /api/v1/ext/chat and /api/v1/ext/feedback. The extension adapter uses field names such as chatInput, sessionId, and output; keep this payload contract distinct from the core /api/v1/chat schema.
+
+
+![Browser page-context capture and trust-boundary pipeline](../assets/browser-page-context-pipeline.svg)
+
+The page-context pipeline makes the trust boundary explicit: collect only relevant visible content, bound and validate the payload, treat page text as untrusted, and ground the answer in approved product sources. This is an architecture and security view; it does not imply that every privacy control has passed browser end-to-end testing.
 
 ## 3. Battlecard generation sequence
 
