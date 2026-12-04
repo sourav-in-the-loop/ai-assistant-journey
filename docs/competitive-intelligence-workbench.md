@@ -4,6 +4,12 @@
 **Evidence status:** Supplied prototype source reviewed; product claims and competitor comparisons are not independently verified here.  
 **Purpose:** Capture the product-facing workflow and translate the supplied HTML/CSS/JavaScript prototype into a safe, source-aware engineering direction for the assistant.
 
+## Visual evidence and implementation boundary
+
+The current portfolio uses the browser battlecard engine diagram and a clearly fictional [synthetic battlecard example](../examples/competitor-battlecard-example.md) to explain the intended experience. The timestamped screenshot collection does not contain a clean, public-safe capture of a completed competitor battlecard: the closest assistant-response capture includes customer-specific commercial context, and other images show unrelated endpoint troubleshooting or profile information. Those images are intentionally excluded.
+
+The supplied four-tab HTML/CSS/JavaScript artifact is a **front-end UX prototype** with hardcoded example content. It should be shown as a prototype, not as proof of a live AI-connected competitive intelligence system. The prototype source also has engineering caveats documented below, including the unresolved `sendPrompt()` reference and the need to render untrusted content safely.
+
 ## 1. What this prototype adds
 
 The supplied interface is a four-part workbench for product, sales, support, and documentation teams.
