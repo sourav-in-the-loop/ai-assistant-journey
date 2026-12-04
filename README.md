@@ -1,6 +1,6 @@
 <!-- Hero banner -->
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="AI Assistant Journey — Engineering Portfolio" width="100%" />
+  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/hero-banner.svg" alt="AI Assistant Journey — Engineering Portfolio" width="100%" />
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ The goal grew into an internal assistant that helps teams **find, compare, verif
 ## Product journey
 
 <p align="center">
-  <img src="assets/product-journey-map.svg" alt="Product journey from internal coordination problem to two-source knowledge, RAG, RFP analysis, browser assistant and battlecards" width="100%"/>
+  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/product-journey-map.svg" alt="Product journey from internal coordination problem to two-source knowledge, RAG, RFP analysis, browser assistant and battlecards" width="100%"/>
 </p>
 
 ### Four connected capabilities
@@ -42,7 +42,7 @@ A separate competitive-intelligence workflow also explores recurring competitor 
 ## How the browser battlecard is intended to work
 
 <p align="center">
-  <img src="assets/browser-battlecard-flow.svg" alt="Browser extension battlecard workflow: competitor page context, product evidence retrieval, structured comparison and human review" width="100%"/>
+  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/browser-battlecard-flow.svg" alt="Browser extension battlecard workflow: competitor page context, product evidence retrieval, structured comparison and human review" width="100%"/>
 </p>
 
 The extension is intended to make competitive research contextual: open the floating assistant on a competitor's website, extract relevant page claims, retrieve corresponding evidence about our product, and generate a battlecard with source links on both sides.
@@ -52,7 +52,7 @@ The extension is intended to make competitive research contextual: open the floa
 ## Product demonstration
 
 <p align="center">
-  <img src="assets/demo-walkthrough.svg" alt="Four-stage demo: product question, RFP analysis, browser battlecard, and feedback loop" width="100%"/>
+  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/demo-walkthrough.svg" alt="Four-stage demo: product question, RFP analysis, browser battlecard, and feedback loop" width="100%"/>
 </p>
 
 Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkthrough.md), including sample product Q&A, RFP requirement assessments, competitor battlecards, feedback, and a live-demo script. All sample names and outputs are fictional and clearly labelled.
@@ -63,7 +63,7 @@ Explore the [detailed workflow blueprints](docs/workflow-blueprints.md) for the 
 
 
 <p align="center">
-  <img src="assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
+  <img src="https://raw.githubusercontent.com/GTASOUL/ai-assistant-journey/main/assets/system-overview.svg" alt="High-level architecture: knowledge sources, n8n orchestration, FastAPI services, retrieval and generation, RFP analysis, and browser assistant" width="100%"/>
 </p>
 
 The knowledge foundation combines two source families:
