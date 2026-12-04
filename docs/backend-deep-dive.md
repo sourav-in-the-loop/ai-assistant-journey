@@ -63,6 +63,10 @@ The described RFP extension flow parses an uploaded file, stores extracted requi
 | `chunker.py` | Uses 800-character chunks with 120-character overlap; the walkthrough notes that Markdown tables are kept together rather than split mid-table. |
 | `md_loader.py` | Splits Markdown around headings and uses keywords from HTML-comment front matter to support BM25 retrieval. |
 
+![Hybrid retrieval architecture: dense Pinecone search, BM25 lexical retrieval, RRF fusion, and grounded response](../assets/hybrid-retrieval-rrf.svg)
+
+The diagram summarizes the retrieval stages described in this backend snapshot. It is an architecture view, not a benchmark result.
+
 The RAG path is described as: detect intent → rewrite query → retrieve dense and BM25 candidates → fuse rankings with RRF → apply a grounding guard → generate an answer. When evidence is weak, the intended behavior is to say the information is not documented rather than invent an answer.
 
 ### 4.2 Session state and feedback
