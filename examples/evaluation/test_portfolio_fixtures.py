@@ -33,6 +33,15 @@ class RepositoryPresentationTests(unittest.TestCase):
                 root = ET.parse(svg_path).getroot()
                 self.assertTrue(root.tag.endswith("svg"))
 
+    def test_expected_mermaid_diagram_inventory(self):
+        import re
+        count = 0
+        for root in (ROOT / "docs", ROOT / "examples"):
+            for markdown_path in root.rglob("*.md"):
+                content = markdown_path.read_text(encoding="utf-8")
+                count += len(re.findall(r"^```mermaid\\s*$", content, re.MULTILINE | re.IGNORECASE))
+        self.assertEqual(count, 21, "Update the documented Mermaid inventory when diagrams change")
+
     def test_key_portfolio_markdown_links_resolve(self):
         markdown_files = [
             ROOT / "README.md",
