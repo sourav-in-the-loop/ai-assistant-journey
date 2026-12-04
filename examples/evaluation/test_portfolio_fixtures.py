@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -42,10 +41,10 @@ class RepositoryPresentationTests(unittest.TestCase):
             ROOT / "examples" / "rfp-traceability-report.md",
             ROOT / "examples" / "browser-page-context-battlecard-walkthrough.md",
         ]
-        link_pattern = re.compile(r"!?\\[[^\\]]*\\]\\(([^)]+)\\)")
         for markdown_path in markdown_files:
             content = markdown_path.read_text(encoding="utf-8")
-            for raw_target in link_pattern.findall(content):
+            for fragment in content.split("](")[1:]:
+                raw_target = fragment.split(")", 1)[0]
                 target = raw_target.strip().split()[0].strip("<>")
                 if target.startswith(("https://", "http://", "mailto:", "#")):
                     continue
