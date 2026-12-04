@@ -98,3 +98,11 @@ This is a recommended contract. Verify actual metadata fields against the deploy
 ## Security and publication boundary
 
 The original design included a Firecrawl bearer credential in workflow configuration. Do not publish it or reproduce its header. If a credential was ever committed or shared outside a trusted secret store, rotate/revoke it and review usage. Public documentation should show only a placeholder such as `FIRECRAWL_API_KEY` and should not include private crawl endpoints or customer-specific pages.
+
+## Re-crawl and replacement pattern to adopt
+
+Treat each canonical page URL as a source record. Compute a content hash after normalizing extracted Markdown; skip unchanged pages and refresh only changed pages. Preserve URL, page title, section, crawl timestamp and content hash on every chunk. Use deterministic chunk IDs or a source-version strategy so old page content does not remain searchable after a documentation update.
+
+The external Notion/Supabase example demonstrates deleting a prior source's vectors by metadata ID before re-embedding. Its storage-specific operations must not be copied directly into Pinecone. Prefer a staged new-version write and verified activation where feasible.
+
+Also replace the fixed two-minute assumption with bounded status polling: continue while the crawl is pending, stop on a terminal state, and fail safely after a maximum elapsed time. See [n8n template pattern research](../n8n-template-pattern-research.md#1-make-document-ingestion-idempotent).
