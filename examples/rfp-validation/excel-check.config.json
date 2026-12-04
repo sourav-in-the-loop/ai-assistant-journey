@@ -1,0 +1,16 @@
+{
+  "sheet_name": "Requirements",
+  "columns": {
+    "requirement_id": "Requirement ID",
+    "priority": "Priority",
+    "verdict": "Verdict",
+    "evidence": "Evidence / Source",
+    "reviewer_action": "Reviewer Action"
+  },
+  "allowed_verdicts": [
+    "Present",
+    "Partial",
+    "Absent",
+    "Unclear"
+  ]
+}
