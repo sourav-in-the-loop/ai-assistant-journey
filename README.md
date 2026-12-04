@@ -1,6 +1,6 @@
 <!-- Hero banner -->
 <p align="center">
-  ![AI Assistant Journey — Engineering Portfolio](./assets/hero-banner.svg)
+  <img src="./assets/hero-banner.svg" alt="AI Assistant Journey — Engineering Portfolio" width="100%"/>
 </p>
 
 <p align="center">
@@ -56,6 +56,8 @@ The extension is intended to make competitive research contextual: open the floa
 </p>
 
 Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkthrough.md), including sample product Q&A, RFP requirement assessments, competitor battlecards, feedback, and a live-demo script. All sample names and outputs are fictional and clearly labelled.
+
+For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples/README.md): a fictional product knowledge base, a requirement-by-requirement RFP assessment, and a source-aware competitive battlecard.
 
 ## Architecture snapshot
 
@@ -144,12 +146,16 @@ A diagram or prompt is not proof of a working feature. The documentation disting
 
 ```text
 ai-assistant-journey/
-├── docs/       # Product vision, platform evolution, RAG, backend and workflows
-├── assets/     # Banners, architecture visuals and journey diagrams
-├── platforms/  # Platform-specific experiments (being documented)
-├── backend/    # Reviewed backend source (to be added after sanitization)
-└── extension/  # Browser extension source (to be added after review)
+├── assets/       # Architecture, workflow and product journey visuals
+├── docs/         # Product, architecture, RAG, RFP, backend and lessons
+└── examples/     # Fictional, reusable demo fixtures and walkthroughs
+    ├── README.md
+    ├── synthetic-product-knowledge-base.md
+    ├── synthetic-rfp-and-analysis.md
+    └── competitor-battlecard-example.md
 ```
+
+The public repository currently emphasizes documented engineering decisions and safe, synthetic examples. Private implementation files are not implied to be present in this tree.
 
 ## Security and publication boundary
 
