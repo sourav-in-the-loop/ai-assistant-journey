@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="820" viewBox="0 0 1440 820" role="img" aria-labelledby="title desc">
+  <title id="title">AI assistant product demonstration walkthrough</title>
+  <desc id="desc">Four-stage walkthrough: ask a product question, analyse an RFP, generate a competitor battlecard, and capture feedback.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#172554"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <style>
+      .h{font:700 34px Arial,sans-serif;fill:#f8fafc}.sub{font:400 17px Arial,sans-serif;fill:#cbd5e1}
+      .num{font:700 18px Arial,sans-serif;fill:#fff}.ct{font:700 22px Arial,sans-serif;fill:#f8fafc}
+      .body{font:400 16px Arial,sans-serif;fill:#dbeafe}.small{font:400 14px Arial,sans-serif;fill:#94a3b8}
+      .tag{font:700 12px Arial,sans-serif;fill:#e2e8f0;letter-spacing:1px}
+    </style>
+  </defs>
+  <rect width="1440" height="820" rx="28" fill="url(#bg)"/>
+  <circle cx="1270" cy="95" r="190" fill="#1d4ed8" opacity=".10"/>
+  <circle cx="160" cy="750" r="220" fill="#7c3aed" opacity=".10"/>
+  <text x="78" y="88" class="h">A product journey, demonstrated end to end</text>
+  <text x="80" y="126" class="sub">A synthetic walkthrough of the intended experience — not a claim of a live production demo.</text>
+  <path d="M360 380 H405 M710 380 H755 M1060 380 H1105" stroke="#64748b" stroke-width="3" stroke-dasharray="8 9" fill="none"/>
+  <g transform="translate(75 205)">
+    <rect width="285" height="360" rx="22" fill="#111c31" stroke="#334155" stroke-width="2"/>
+    <rect width="285" height="9" rx="5" fill="url(#a)"/>
+    <circle cx="42" cy="52" r="20" fill="url(#a)"/><text x="42" y="58" text-anchor="middle" class="num">1</text>
+    <text x="28" y="112" class="tag">PRODUCT KNOWLEDGE</text>
+    <text x="28" y="151" class="ct">Ask a question</text>
+    <text x="28" y="191" class="body">“Which operating systems</text><text x="28" y="216" class="body">are supported?”</text>
+    <rect x="28" y="245" width="229" height="72" rx="12" fill="#172b4b" stroke="#2563eb"/>
+    <text x="43" y="273" class="small">Retrieve relevant chunks</text><text x="43" y="297" class="small">and show source references</text>
+  </g>
+  <g transform="translate(425 205)">
+    <rect width="285" height="360" rx="22" fill="#111c31" stroke="#334155" stroke-width="2"/>
+    <rect width="285" height="9" rx="5" fill="url(#b)"/>
+    <circle cx="42" cy="52" r="20" fill="url(#b)"/><text x="42" y="58" text-anchor="middle" class="num">2</text>
+    <text x="28" y="112" class="tag">RFP ANALYSIS</text>
+    <text x="28" y="151" class="ct">Assess requirements</text>
+    <text x="28" y="191" class="body">Extract requirements and</text><text x="28" y="216" class="body">map them to product evidence.</text>
+    <rect x="28" y="245" width="229" height="72" rx="12" fill="#251d45" stroke="#8b5cf6"/>
+    <text x="43" y="273" class="small">Present · Partial</text><text x="43" y="297" class="small">Absent · Unclear</text>
+  </g>
+  <g transform="translate(775 205)">
+    <rect width="285" height="360" rx="22" fill="#111c31" stroke="#334155" stroke-width="2"/>
+    <rect width="285" height="9" rx="5" fill="url(#c)"/>
+    <circle cx="42" cy="52" r="20" fill="url(#c)"/><text x="42" y="58" text-anchor="middle" class="num">3</text>
+    <text x="28" y="112" class="tag">BROWSER ASSISTANT</text>
+    <text x="28" y="151" class="ct">Build a battlecard</text>
+    <text x="28" y="191" class="body">Compare page claims with</text><text x="28" y="216" class="body">our documented capabilities.</text>
+    <rect x="28" y="245" width="229" height="72" rx="12" fill="#123a37" stroke="#10b981"/>
+    <text x="43" y="273" class="small">Evidence on both sides</text><text x="43" y="297" class="small">+ caveats and review</text>
+  </g>
+  <g transform="translate(1125 205)">
+    <rect width="240" height="360" rx="22" fill="#111c31" stroke="#334155" stroke-width="2"/>
+    <rect width="240" height="9" rx="5" fill="url(#d)"/>
+    <circle cx="42" cy="52" r="20" fill="url(#d)"/><text x="42" y="58" text-anchor="middle" class="num">4</text>
+    <text x="25" y="112" class="tag">QUALITY LOOP</text>
+    <text x="25" y="151" class="ct">Review & improve</text>
+    <text x="25" y="191" class="body">Rate the answer, flag</text><text x="25" y="216" class="body">gaps, refresh sources.</text>
+    <rect x="25" y="245" width="190" height="72" rx="12" fill="#3b2b16" stroke="#f59e0b"/>
+    <text x="40" y="273" class="small">Feedback + freshness</text><text x="40" y="297" class="small">for future iteration</text>
+  </g>
+  <rect x="75" y="625" width="1290" height="112" rx="18" fill="#0f1b30" stroke="#334155"/>
+  <text x="105" y="669" class="tag">THE COMMON FOUNDATION</text>
+  <text x="105" y="706" class="ct">Published product sources + approved supplementary docs → ingestion → hybrid retrieval → evidence-backed assistance</text>
+  <text x="80" y="785" class="small">Synthetic example only • Human validation remains essential for RFP decisions and external competitive claims.</text>
+</svg>
