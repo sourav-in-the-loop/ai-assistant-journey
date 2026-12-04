@@ -12,6 +12,10 @@ This directory contains fictional, self-contained examples for exploring the ass
 | [Synthetic RFP analysis](synthetic-rfp-and-analysis.md) | Requirement extraction, verdicts, confidence, evidence, and reviewer action |
 | [Competitor battlecard](competitor-battlecard-example.md) | Page-claim extraction, comparable product evidence, and careful caveats |
 
+## Evaluation fixtures
+
+A small [retrieval smoke-test dataset](evaluation/retrieval-smoke-tests.json) defines expected source IDs, expected answer behaviour, and failure modes such as unsupported precision and scope confusion. It is a test-design fixture, not a measured benchmark.
+
 ## Suggested walkthrough
 
 1. Start with the fictional product knowledge base and ask a question that can be answered directly from a source.
