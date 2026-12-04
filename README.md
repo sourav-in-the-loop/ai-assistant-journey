@@ -63,7 +63,7 @@ For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples
 
 ## Selected implementation screenshots
 
-A curated set of genuine development captures is available in the [Screenshot Gallery](docs/screenshot-gallery.md). It includes workflow-editor views, the browser assistant UI, and historical ingestion-run evidence. Each image is labelled by evidence type so configuration screenshots are not confused with successful execution traces.
+A curated set of reviewed development captures is available in the [Screenshot Gallery](docs/screenshot-gallery.md). It includes workflow-editor views, the floating browser assistant UI, historical ingestion-run evidence, and RFP pipeline context. Competitive battlecards are represented by an architecture diagram and a clearly fictional example—not by a claimed live battlecard screenshot—because the closest historical response capture contains customer-specific context.
 
 <p align="center">
   <img src="./assets/screenshots/Screenshot%202026-07-10%20155615.png" alt="Floating browser assistant interface" width="48%"/>
