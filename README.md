@@ -59,7 +59,7 @@ The extension is intended to make competitive research contextual: open the floa
 
 Explore the [synthetic end-to-end demo walkthrough](docs/demo-and-feature-walkthrough.md), including sample product Q&A, RFP requirement assessments, competitor battlecards, feedback, and a live-demo script. All sample names and outputs are fictional and clearly labelled.
 
-For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples/README.md): a fictional product knowledge base, a requirement-by-requirement RFP assessment, and a source-aware competitive battlecard.
+For hands-on, inspectable fixtures, start with the [Synthetic Demo Lab](examples/README.md): a fictional product knowledge base, a requirement-by-requirement [RFP assessment](examples/synthetic-rfp-analysis-walkthrough.md), a source-aware competitive battlecard, and [retrieval smoke tests](examples/evaluation/synthetic-product-knowledge-smoke-tests.json).
 
 ## Architecture snapshot
 
