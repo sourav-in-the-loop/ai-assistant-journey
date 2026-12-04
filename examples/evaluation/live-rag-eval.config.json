@@ -1,0 +1,39 @@
+{
+  "endpoint": {
+    "url": "https://REPLACE_ME.example.invalid/api/v1/ext/chat",
+    "url_env": "RAG_EVAL_URL",
+    "method": "POST",
+    "timeout_seconds": 60
+  },
+  "auth": {
+    "mode": "api_key",
+    "header_name": "X-API-Key",
+    "token_env": "RAG_EVAL_API_KEY"
+  },
+  "request": {
+    "question_field": "chatInput",
+    "session_field": "sessionId"
+  },
+  "response": {
+    "answer_text_paths": [
+      "output",
+      "answer",
+      "response",
+      "data.output",
+      "data.answer"
+    ],
+    "retrieved_source_ids_path": "retrievedChunks[*].metadata",
+    "include_raw_response": false
+  },
+  "retrieval": {
+    "k": 5
+  },
+  "report": {
+    "include_raw_response": false
+  },
+  "notes": [
+    "Set RAG_EVAL_URL and RAG_EVAL_API_KEY in your shell; never commit real secrets.",
+    "For a no-auth local server set auth.mode to none.",
+    "Confirm actual response field names and source-ID metadata shape. If retrieved IDs are not exposed, Recall@k and evidence precision remain null rather than being guessed."
+  ]
+}
