@@ -37,7 +37,7 @@ For a focused portfolio review, follow this sequence:
    - [Browser E2E plan](examples/browser-e2e/README.md) and [security validation checklist](docs/security-validation-checklist.md).
 8. [Five-minute portfolio demo script](docs/portfolio-demo-script.md) — a recruiter-friendly walkthrough with honest evidence boundaries.
 
-The [live RAG evaluation harness](examples/evaluation/live-rag-eval.py) includes configurable endpoint/auth settings, a six-question smoke set, and a JSON result report. Its metric boundaries and setup instructions are documented in [Validation, Testing & Security Readiness](docs/testing-evaluation-and-security.md). The repository CI also parses and renders all fenced Mermaid diagrams using Mermaid CLI.
+The [live RAG evaluation harness](examples/evaluation/live-rag-eval.py) includes configurable endpoint/auth settings, a six-question smoke set, and a JSON result report. Its metric boundaries and setup instructions are documented in [Validation, Testing & Security Readiness](docs/testing-evaluation-and-security.md). The repository CI checks local Markdown links, runs synthetic fixture integrity tests and a deterministic RAG trace, and parses/renders all fenced Mermaid diagrams using Mermaid CLI. Run `python scripts/validate_markdown_links.py` locally to check relative Markdown links and image paths.
 
 ## Product journey
 
