@@ -31,6 +31,7 @@ For a focused portfolio review, follow this sequence:
 3. [Workflow index](docs/workflows/README.md) — how ingestion, chat, RFP, and feedback were orchestrated.
 4. [End-to-end RAG trace](examples/rag-end-to-end-walkthrough.md) — a reproducible synthetic retrieval and evidence walkthrough.
 5. [RFP traceability report](examples/rfp-traceability-report.md) — requirement-level evidence, verdicts, and review actions.
+   - [RFP file-format validation matrix](examples/rfp-validation/validation-matrix.md) — PDF/DOCX/XLSX edge cases and Excel output checks.
 6. [Browser page-context walkthrough](examples/browser-page-context-battlecard-walkthrough.md) — the extension trust boundary and battlecard process.
 7. [Engineering challenges](docs/engineering-challenges-and-solutions.md) and [testing/security readiness](docs/testing-evaluation-and-security.md) — what was learned, validated, and left open.
 8. [Five-minute portfolio demo script](docs/portfolio-demo-script.md) — a recruiter-friendly walkthrough with honest evidence boundaries.
