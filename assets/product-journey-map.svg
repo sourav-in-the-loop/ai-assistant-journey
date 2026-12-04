@@ -5,7 +5,7 @@
  <linearGradient id="a" x2="1" y2="1"><stop stop-color="#174b65"/><stop offset="1" stop-color="#18365a"/></linearGradient>
  <linearGradient id="b" x2="1" y2="1"><stop stop-color="#174e49"/><stop offset="1" stop-color="#183d4d"/></linearGradient>
  <linearGradient id="c" x2="1" y2="1"><stop stop-color="#49345f"/><stop offset="1" stop-color="#26365e"/></linearGradient>
- <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="#6fe0d0"/></marker>
+
  <style>
  text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf6ff}.muted{fill:#a9bfd3}.eyebrow{font-size:17px;font-weight:700;letter-spacing:3px;fill:#7de6d7}.head{font-size:28px;font-weight:700}.body{font-size:19px}.small{font-size:16px}.card{stroke:#6686a5;stroke-opacity:.35;stroke-width:1.5}
  </style>
@@ -19,11 +19,11 @@
 <rect x="70" y="205" width="1460" height="125" rx="20" fill="#172a42" class="card"/>
 <text x="105" y="247" class="eyebrow">THE ORIGINAL PROBLEM</text>
 <text x="105" y="286" class="head">Customer query / RFP</text>
-<path d="M480 270H570" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M480 270H570M560 263L570 270L560 277" stroke="#6fe0d0" stroke-width="3" fill="none"/>
 <text x="605" y="260" class="head">Support research</text>
-<path d="M850 270H940" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M850 270H940M930 263L940 270L930 277" stroke="#6fe0d0" stroke-width="3" fill="none"/>
 <text x="975" y="260" class="head">PM escalation</text>
-<path d="M1220 270H1300" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M1220 270H1300M1290 263L1300 270L1290 277" stroke="#6fe0d0" stroke-width="3" fill="none"/>
 <text x="1330" y="260" class="head" font-size="22">Customer reply</text>
 <text x="605" y="300" class="small muted">Repeated effort • waiting • scattered knowledge</text>
 <!-- sources -->
@@ -41,7 +41,7 @@
 <text x="1125" y="465" class="head">Unified knowledge layer</text>
 <text x="1125" y="505" class="body muted">Chunking • embeddings • metadata</text>
 <text x="1125" y="538" class="small muted">Vector search + BM25 + RRF</text>
-<path d="M1310 570V620" stroke="#6fe0d0" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M1310 570V620M1303 610L1310 620L1317 610" stroke="#6fe0d0" stroke-width="3" fill="none"/>
 <!-- capability cards -->
 <text x="70" y="660" class="eyebrow">02 / USER-FACING CAPABILITIES</text>
 <rect x="70" y="690" width="340" height="205" rx="18" fill="url(#a)" class="card"/>
