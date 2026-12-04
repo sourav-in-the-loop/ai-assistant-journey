@@ -40,3 +40,9 @@ These are findings from the supplied TDD snapshot, not claims that the current d
 ## Architecture timeline note
 
 This n8n Cloud design is a distinct implementation snapshot from the later reviewed FastAPI + n8n archive documented in [Workflow Blueprints](../workflow-blueprints.md). Do not combine their node names, chunk sizes, routes, or deployment assumptions into one supposedly current architecture.
+
+## Reusable n8n patterns researched
+
+The project now includes a separate [n8n template pattern research guide](../n8n-template-pattern-research.md). It studies selected community workflows for idempotent vector re-ingestion, source-aware citations, session isolation, bounded retries, webhook authentication, deterministic QA gates and human approval. Each technique is mapped to this assistant with adoption notes and portability/security caveats.
+
+These are recommendations until implemented and tested in the actual workflow. The guide credits the reference collection and links to the specific source templates.
