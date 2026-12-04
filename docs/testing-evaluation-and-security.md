@@ -68,7 +68,7 @@ The standard-library test suite checks:
 - unclear requirements have a gap and reviewer action;
 - the sample report remains explicitly in draft/review status.
 
-The workflow also executes `rag-trace-demo.py`. These are **portfolio-fixture integrity tests**. They do not call Pinecone, embedding providers, the LLM, the live FastAPI service, n8n, or the browser extension. They must not be described as integration or model-quality tests.
+The workflow also executes `rag-trace-demo.py`. The first GitHub Actions run completed successfully on 2026-12-04: **8 fixture-integrity tests passed**, followed by a successful deterministic trace run ([workflow run](https://github.com/GTASOUL/ai-assistant-journey/actions/runs/47347018296)). This is a CI result for the synthetic portfolio fixtures only. These are **portfolio-fixture integrity tests**. They do not call Pinecone, embedding providers, the LLM, the live FastAPI service, n8n, or the browser extension. They must not be described as integration or model-quality tests.
 
 ## 5. RFP evaluation plan
 
