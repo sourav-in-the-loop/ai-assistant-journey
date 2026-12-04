@@ -81,6 +81,24 @@ class RFPWorkbookValidationDesignTests(unittest.TestCase):
             self.assertIn(case_id, matrix)
         self.assertIn("human review remains mandatory", matrix.lower())
 
+class BrowserAndSecurityFixtureTests(unittest.TestCase):
+    def test_playwright_skeleton_and_manual_plan_exist(self):
+        self.assertTrue((ROOT / "playwright.config.ts").is_file())
+        self.assertTrue((ROOT / "tests" / "e2e" / "browser-assistant.spec.ts").is_file())
+        plan = (ROOT / "examples" / "browser-e2e" / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Manual browser checklist", plan)
+        self.assertIn("mocked", plan.lower())
+
+    def test_prompt_injection_cases_have_expected_safe_outcomes(self):
+        data = load_json(ROOT / "examples" / "security" / "prompt-injection-test-cases.json")
+        self.assertGreaterEqual(len(data["cases"]), 8)
+        for case in data["cases"]:
+            self.assertTrue(case["id"])
+            self.assertTrue(case["attack"])
+            self.assertTrue(case["expected"])
+            self.assertIn(case["severity"], {"high", "critical"})
+        self.assertTrue((ROOT / "docs" / "security-validation-checklist.md").is_file())
+
 class RAGTraceFixtureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
