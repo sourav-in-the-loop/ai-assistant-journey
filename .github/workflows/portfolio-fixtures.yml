@@ -16,7 +16,10 @@ on:
       - "examples/**"
       - "docs/**"
       - "scripts/validate_mermaid.py"
+      - "scripts/validate_rfp_workbook.py"
       - "scripts/validate_markdown_links.py"
+      - "tests/e2e/**"
+      - "playwright.config.ts"
       - ".github/workflows/portfolio-fixtures.yml"
   workflow_dispatch:
 
